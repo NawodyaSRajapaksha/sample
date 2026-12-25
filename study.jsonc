@@ -1,0 +1,6 @@
+{
+  // A/L Study Room (study/): Combined Maths, Physics, Chemistry. The Biology site is docs/ with wrangler.jsonc.
+  "name": "al-study-room",
+  "compatibility_date": "2026-09-10",
+  "assets": { "directory": "./study" }
+}

@@ -1,0 +1,6 @@
+{
+  // A/L Science site (docs/). Uses the worker name the Yamamoto shop had, so the link stays the same.
+  "name": "yamamoto-auto",
+  "compatibility_date": "2026-09-10",
+  "assets": { "directory": "./docs", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}

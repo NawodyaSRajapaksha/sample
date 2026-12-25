@@ -4,7 +4,7 @@ const hash=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return 
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 // S.n = දවසේ අලුත් කාඩ්, S.s = විෂය, S.m = MCQ හොඳම ලකුණු, S.c[id] = [box, ඊළඟ දිනය, පළමු දිනය]
-const KEY='albio1';let S={n:20,c:{}},canSave=true;
+let tab='cards';const KEY='albio1';let S={n:20,c:{}},canSave=true;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.c)S=o;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}
 S.m??={};const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 
@@ -12,22 +12,28 @@ S.m??={};const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e)
 const byGroup=(G,x)=>{const m=new Map();G.forEach(([g,L])=>{const u=/^U\d/.test(g)?'Units අනුව':g.split(':')[0];if(!m.has(u))m.set(u,{u:m.size+1,name:u,en:'',d:[]});m.get(u).d.push({g:g.includes(':')?g.split(':').slice(1).join(':').trim():g,c:L.map(([q,a,sw])=>({g,q,a,sw,id:x+hash(g+q)}))})});return [...m.values()]};
 BIO.sort((a,b)=>a.u-b.u).forEach(u=>u.d=u.decks.map(([g,L])=>({g,c:L.map(([q,a])=>({g,q,a,id:u.u+hash(q)}))})));
 const NAME={b:'Biology',c:'Chemistry',p:'Physics'},UNITS={b:BIO,c:byGroup(CHEM,'c'),p:byGroup(PHYS,'p')},PR={};
-for(const k in PRAC)PR[k]=PRAC[k].map(([g,L])=>({g,L:L.map(([name,c])=>({name,g,c:c.map(([q,a])=>({g:name,q,a,id:'r'+k+hash(name+q)}))}))}));
-const cards=k=>UNITS[k].flatMap(u=>u.d.flatMap(d=>d.c)),pcards=k=>PR[k].flatMap(g=>g.L.flatMap(p=>p.c)),plist=k=>PR[k].flatMap(g=>g.L);
-let cur=NAME[S.s]?S.s:'b';
+const HIDE=['c']; // Chemistry ප්‍රායෝගික දැනට පෙන්නන්නේ නැහැ; ආයෙත් පෙන්නන්න 'c' අයින් කරන්න
+for(const k in PRAC)if(!HIDE.includes(k))PR[k]=PRAC[k].map(([g,L])=>({g,L:L.map(([name,c])=>({name,g,c:c.map(([q,a])=>({g:name,q,a,id:'r'+k+hash(name+q)}))}))}));
+const cards=k=>UNITS[k].flatMap(u=>u.d.flatMap(d=>d.c)),pcards=k=>(PR[k]||[]).flatMap(g=>g.L.flatMap(p=>p.c)),plist=k=>PR[k].flatMap(g=>g.L);
+let cur=NAME[S.s]?S.s:'b';const pk=()=>PR[cur]?cur:'p',tint=()=>document.documentElement.dataset.s=tab==='prac'?pk():cur;
+
+// නැවත එන දින: අමතක වුණොත් හෙට (box 0), හෙට මතක නම් සතියකින් (box 2), ඊට පස්සේ 16, 30, 45, 60
+const GAP=[1,2,7,16,30,45,60];
 
 const known=L=>L.filter(c=>S.c[c.id]?.[0]>=2).length,due=L=>L.filter(c=>S.c[c.id]&&S.c[c.id][1]<=day()),fresh=L=>L.filter(c=>!S.c[c.id]);
 const todays=L=>due(L).concat(fresh(L).slice(0,Math.max(0,S.n-L.filter(c=>S.c[c.id]?.[2]===day()).length)));
-const pick=L=>{const w=due(L).concat(fresh(L));return w.length?w:mix(L)};
+const lost=L=>L.filter(c=>S.c[c.id]?.[0]===0&&S.c[c.id][1]>day()); // අද අමතක වුණු, හෙට එන කාඩ්
+const again=L=>{const x=new Set(lost(L)),w=L.filter(c=>!x.has(c));return mix(w.length?w:L)};
+const pick=L=>{const w=due(L).concat(fresh(L));return w.length?w:again(L)};
 const bar=(a,b)=>{const s=el('span',null,'bar'),i=el('i');i.style.width=100*a/b+'%';s.append(i);return s};
 const row=(a,b,fn,c='dk')=>{const e=el('button',null,c);e.append(el('span',a),el('span',b));e.onclick=fn;return e};
 const score=L=>{const k=known(L);return k===L.length?'✓ ඔක්කොම':k+'\u00a0/\u00a0'+L.length};
 
-function head(L,sum,hb,go){const t=todays(L),k=known(L);$(sum).textContent='කාඩ් '+L.length+'න් '+k+'ක් මතකයි';$(hb).style.width=100*k/L.length+'%';
-  $(go).textContent=t.length?'අද කාඩ් '+t.length+' පටන් ගන්න':'අදට ඉවරයි. තව 20ක් කරන්න';$(go).onclick=()=>start(t.length?t:(fresh(L).length?fresh(L):mix(L)).slice(0,20))}
-function home(){document.documentElement.dataset.s=cur;
-  document.querySelectorAll('.subj').forEach(s=>s.replaceChildren(...Object.keys(NAME).map(k=>{const b=el('button',NAME[k]);b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{cur=S.s=k;put();$('units').replaceChildren();$('find').value=$('pfind').value='';home()};return b})));
-  $('ttl').textContent='A/L '+NAME[cur];head(cards(cur),'sum','hb','go');head(pcards(cur),'psum','phb','pgo');$('n').value=S.n;
+function head(L,sum,hb,go){const t=todays(L),k=known(L);const m=lost(L).length;$(sum).textContent='කාඩ් '+L.length+'න් '+k+'ක් මතකයි'+(m?' · හෙට ආයෙත් '+m:'');$(hb).style.width=100*k/L.length+'%';
+  $(go).textContent=t.length?'අද කාඩ් '+t.length+' පටන් ගන්න':'අදට ඉවරයි. තව 20ක් කරන්න';$(go).onclick=()=>start(t.length?t:(fresh(L).length?fresh(L):again(L)).slice(0,20))}
+function home(){tint();
+  document.querySelectorAll('.subj').forEach(s=>s.replaceChildren(...Object.keys(NAME).filter(k=>!s.closest('#prac')||PR[k]).map(k=>{const b=el('button',NAME[k]);b.setAttribute('aria-pressed',k===(s.closest('#prac')?pk():cur));b.onclick=()=>{cur=S.s=k;put();$('units').replaceChildren();$('find').value=$('pfind').value='';home()};return b})));
+  $('ttl').textContent='A/L '+NAME[cur];head(cards(cur),'sum','hb','go');head(pcards(pk()),'psum','phb','pgo');$('n').value=S.n;
   $('save').textContent=canSave?'ඔයාගේ ප්‍රගතිය save වෙන්නේ මේ phone එකේ, මේ browser එකේ විතරයි.':'මේ browser එකේ save වෙන්නේ නැහැ. Private mode එකෙන් එළියට එන්න.';
   const op=[...$('units').querySelectorAll('details[open]')].map(d=>d.dataset.u);
   $('units').replaceChildren(...UNITS[cur].map(u=>{const L=u.d.flatMap(d=>d.c),d=el('details'),s=el('summary'),m=el('div');d.dataset.u=u.u;d.open=op.includes(String(u.u));
@@ -37,29 +43,31 @@ function home(){document.documentElement.dataset.s=cur;
 function find(){const w=$('find').value.trim().toLowerCase();$('hits').hidden=!w;$('list').hidden=!!w;if(!w)return;
   const H=cards(cur).concat(pcards(cur)).filter(c=>(c.q+' '+c.a).toLowerCase().includes(w));
   $('hits').replaceChildren(el('p',H.length?'ප්‍රතිඵල '+H.length+(H.length>40?' (මුල් 40)':''):'මුකුත් හම්බුණේ නැහැ. කෙටි වචනයක් හෝ ඉංග්‍රීසි නම දාලා බලන්න.','mut'),...H.slice(0,40).map(c=>{const d=el('div',null,'hit');d.append(el('small',c.g),el('b',c.q),el('p',c.a));return d}))}
-function pfind(){const w=$('pfind').value.trim().toLowerCase(),all=plist(cur),o=[];
-  PR[cur].forEach(g=>{const L=g.L.filter(p=>p.name.toLowerCase().includes(w));if(L.length)o.push(el('h2',g.g),...L.map(p=>row(p.name,score(p.c),()=>{sub();one(all.indexOf(p))})))});
+function pfind(){const w=$('pfind').value.trim().toLowerCase(),all=plist(pk()),o=[];
+  PR[pk()].forEach(g=>{const L=g.L.filter(p=>p.name.toLowerCase().includes(w));if(L.length)o.push(el('h2',g.g),...L.map(p=>row(p.name,score(p.c),()=>{sub();one(all.indexOf(p))})))});
   $('pl').replaceChildren(...(o.length?o:[el('p','ඒ නමින් පරීක්ෂණයක් නැහැ.','mut')]))}
 $('find').oninput=find;$('pfind').oninput=pfind;$('n').onchange=()=>{S.n=+$('n').value;put();home()};
 
 // දර්ශන: tab එකක් ඇතුළේ විවෘත වන දේවල් phone එකේ back බොත්තමෙන් වැහෙනවා
-let tab='cards',depth=0,pi=0;const TABS=['cards','prac','mcq','books'];
-function show(id){document.querySelectorAll('body>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+let depth=0,pi=0;
+function show(id){tint();document.querySelectorAll('body>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 const sub=()=>{depth++;history.pushState({depth},'')};
 onpopstate=e=>{const from=document.querySelector('body>section:not([hidden])').id;depth=e.state?.depth||0;home();if(from==='ses'&&depth)return one(pi);show(tab)};
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>history.back());
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;home();mhome();show(tab)});
 
-function one(i){pi=i;const L=plist(cur),p=L[i];$('pg').textContent=NAME[cur]+' · '+p.g;$('pt').textContent=p.name;
+function one(i){pi=i;const L=plist(pk()),p=L[i];$('pg').textContent=NAME[pk()]+' · '+p.g;$('pt').textContent=p.name;
   $('pq').replaceChildren(...p.c.map(c=>{const d=el('div');d.append(el('b',c.q),el('p',c.a));return d}));
   $('pc').onclick=()=>start(p.c);const n=L[i+1];$('pn').hidden=!n;if(n){$('pn').replaceChildren(el('span','ඊළඟ: '+n.name),el('span','→'));$('pn').onclick=()=>one(i+1)}show('pone')}
 
 let R=null;
-function start(L){sub();R={q:[...L],n:L.length,ok:0,seen:new Set};show('ses');draw()}
-function draw(open){const c=R.q[0];$('pb').style.width=100*R.ok/R.n+'%';$('cnt').textContent=R.ok+'/'+R.n;$('g').textContent=c?c.g:'';$('q').textContent=c?c.q:'ඉවරයි! කාඩ් '+R.n+' ම බැලුවා.';$('a').hidden=$('rate').hidden=!(c&&open);
+function start(L){sub();R={q:[...L],n:L.length,ok:0,no:0};show('ses');draw()}
+function draw(open){const c=R.q[0];$('pb').style.width=100*(R.ok+R.no)/R.n+'%';$('cnt').textContent=(R.ok+R.no)+'/'+R.n;$('g').textContent=c?c.g:'';$('q').textContent=c?c.q:'ඉවරයි! මතක '+R.ok+(R.no?', හෙට ආයෙත් එන '+R.no:'');$('a').hidden=$('rate').hidden=!(c&&open);
   $('a').replaceChildren(...(c&&open?[...(c.sw?[(()=>{const w=el('span',null,'sw');w.style.background=c.sw;return w})()]:[]),c.a]:[]));$('tap').hidden=!!(c&&open);$('tap').textContent=c?'උත්තරය බලන්න ඔබන්න':'ආපහු යන්න ඔබන්න'}
-function rate(ok){const c=R.q.shift();if(!R.seen.has(c.id)){R.seen.add(c.id);const o=S.c[c.id],b=ok?(o?Math.min(o[0]+1,6):2):0;S.c[c.id]=[b,day([1,2,4,8,15,25,30][b]),o?o[2]:day()];put()}
-  if(ok)R.ok++;else R.q.splice(Math.min(6,R.q.length),0,c);draw();scrollTo(0,0)}
+function rate(ok){const c=R.q.shift(),o=S.c[c.id];
+  // දවස එන්න කලින් පුහුණු වෙද්දී "මතකයි" එබුවාට සැලැස්ම වෙනස් වෙන්නේ නැහැ
+  if(!ok||!o||o[1]<=day()){const b=ok?(o?Math.max(2,Math.min(o[0]+1,6)):2):0;S.c[c.id]=[b,day(GAP[b]),o?o[2]:day()];put()}
+  ok?R.ok++:R.no++;draw();scrollTo(0,0)}
 $('card').onclick=()=>{if(!R.q.length)history.back();else if($('a').hidden)draw(true)};$('yes').onclick=()=>rate(true);$('no').onclick=()=>rate(false);
 
 let M=null;

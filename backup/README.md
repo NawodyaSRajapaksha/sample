@@ -13,3 +13,5 @@ To bring the shop back on the same link:
 1. Move the shop folder back to the top level, and the workflows to `.github/workflows/`.
 2. Delete `.github/workflows/deploy-site.yml`, so the A/L site does not deploy over it.
 3. Push to `main`.
+
+The second link, `yamamotoauto` (no dash), now forwards to the A/L site (`old-link/`).

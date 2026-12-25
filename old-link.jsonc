@@ -1,0 +1,6 @@
+{
+  // The second Yamamoto link (no dash) only forwards to the A/L site, so progress is saved in one place.
+  "name": "yamamotoauto",
+  "compatibility_date": "2026-09-10",
+  "assets": { "directory": "./old-link" }
+}

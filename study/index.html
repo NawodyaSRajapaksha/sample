@@ -49,6 +49,7 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 </div></div>
 <div class="w">
 <div class="task" id="k1"><span class="ck" aria-hidden="true"></span><h2>මතකය</h2><p id="mToday"></p><button class="main" id="mGoTo">පටන් ගන්න</button></div>
+<div class="task" id="k4" hidden><span class="ck" aria-hidden="true"></span><h2>සාධන</h2><p id="pfInfo"></p><button class="main" id="pfGo">පටන් ගන්න</button></div>
 <div class="task" id="k2"><span class="ck" aria-hidden="true"></span><h2 id="hName">පාඩම</h2><p id="hInfo"></p><button class="main go" id="hGo">පටන් ගන්න</button></div>
 <div class="task" id="k3"><span class="ck" aria-hidden="true"></span><h2>පත්‍රය</h2><p id="pName"></p><button id="pGo">බලන්න</button></div>
 <details id="mvBox" hidden><summary>වෙන phone එකකට progress ගෙනියන්න</summary>
@@ -260,7 +261,7 @@ function render(){
   mem();
   const pt=PS.find(p=>p[0]===now),pn=PS.find(p=>p[0]>now),pd=pt&&S['ps_'+now]&&S['ps_'+now].done;
   $('pName').textContent=pt?pt[1]:pn?'අද නැහැ. ඊළඟ එක '+pn[0].slice(5).replace('-','/')+': '+pn[1]:'';$('k3').classList.toggle('done',!!pd||!pt);
-  const left_=['k1','k2','k3'].filter(k=>!$(k).classList.contains('done')).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න.':'හොඳයි. දැන් විවේක ගන්න.';
+  const left_=['k1','k4','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!(k==='k4'&&$(k).hidden)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න.':'හොඳයි. දැන් විවේක ගන්න.';
   ['k1','k2','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
   const psDone=k=>!!S['ps_'+k]?.done,missed=PS.filter(p=>p[0]<now&&!psDone(p[0])).length;
   $('psNote').textContent='කළ පත්‍ර '+PS.filter(p=>psDone(p[0])).length+(missed?' · මඟ හැරුණු '+missed:'');
@@ -275,21 +276,25 @@ function render(){
 const hid=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
 const DK={};Object.entries(MEM).forEach(([k,d])=>{const G=d.g.map(([g,L])=>L.map(([q,a,c,o])=>({k,g,q,a,c,id:hid(o||q)}))),o=[];for(let i=0;G.some(x=>i<x.length);i++)G.forEach(x=>x[i]&&o.push(x[i]));DK[k]={name:d.name,cards:o}});
 DK.pr={name:'Physics Practical',cards:PRAC.flatMap(u=>u[1]).filter(p=>p.no).flatMap(p=>[{k:'pr',g:'Practical '+p.no,q:p.name+': සූත්‍රය, ප්‍රස්තාරය, ප්‍රධාන ප්‍රවේශම?',a:p.f+'\n\nප්‍රවේශම: '+p.c,p,id:hid(p.name)}].concat(p.q.map(([q,a])=>({k:'pr',g:p.no+'. '+p.name,q,a,p,id:hid(p.name+q)}))))};
-const KS=Object.keys(DK),ALLN=KS.reduce((n,k)=>n+DK[k].cards.length,0),TD=()=>key(new Date()),rec=c=>((S['cards_'+c.k]||{}).c||{})[c.id],PRE=()=>TD()<PLAN[0][0],NEWN=()=>(S.cfg||{}).n||95;
+// සාධන (pf): වෙනම deck එකක්. සඳුදා 5, බ්‍රහස්පතින්දා 5; මඟ හැරුණොත් ඒ සතියේම පස්සේ දවසක කරන්න පුළුවන්
+const KS=Object.keys(DK).filter(k=>k!=='pf'),PF0='2026-12-28',ALLN=KS.reduce((n,k)=>n+DK[k].cards.length,0),TD=()=>key(new Date()),rec=c=>((S['cards_'+c.k]||{}).c||{})[c.id],PRE=()=>TD()<PLAN[0][0],NEWN=()=>(S.cfg||{}).n||95;
 function dq(k){const t=TD(),L=DK[k].cards,due=L.filter(c=>rec(c)&&rec(c)[1]<=t),nt=L.filter(c=>rec(c)&&rec(c)[2]===t).length;return{due,nw:L.filter(c=>!rec(c)),nt}}
-function today_(k){const d=dq(k);return d.due.concat(d.nw.slice(0,PRE()?0:Math.max(0,Math.round(NEWN()*DK[k].cards.length/ALLN)-d.nt)))}
+const wk=()=>(new Date().getDay()+6)%7,pfQ=()=>TD()<PF0?0:Math.max(0,(wk()<3?5:10)-DK.pf.cards.filter(c=>rec(c)&&rec(c)[2]>=add(-wk())).length);
+const pfNext=()=>{const d=TD()<PF0?new Date(2026,11,28):new Date();if(TD()>=PF0)do d.setDate(d.getDate()+1);while(![1,4].includes(d.getDay()));return key(d).slice(5).replace('-','/')};
+function today_(k){if(k==='pf'){const d=dq(k),n=d.nw.slice(0,pfQ());return n.length||[0,3].includes(wk())&&TD()>=PF0?d.due.concat(n):[]}
+  const d=dq(k);return d.due.concat(d.nw.slice(0,PRE()?0:Math.max(0,Math.round(NEWN()*DK[k].cards.length/ALLN)-d.nt)))}
 const mix=()=>{const A=KS.map(today_),o=[];for(let i=0;A.some(a=>i<a.length);i++)A.forEach(a=>a[i]&&o.push(a[i]));return o};
 let ses=null;
-const more=ks=>{const n=Math.ceil(20/ks.length),A=ks.map(k=>dq(k).nw.slice(0,n)),o=[];for(let i=0;i<n;i++)A.forEach(a=>a[i]&&o.push(a[i]));
+const more=ks=>{if(ks[0]==='pf'){const a=dq('pf');return a.due.concat(a.nw).slice(0,5)}const n=Math.ceil(20/ks.length),A=ks.map(k=>dq(k).nw.slice(0,n)),o=[];for(let i=0;i<n;i++)A.forEach(a=>a[i]&&o.push(a[i]));
   if(o.length<20){const w=ks.flatMap(k=>DK[k].cards).filter(c=>rec(c)&&!(rec(c)[0]===0&&rec(c)[1]>TD())).map(c=>[rec(c)[0]+Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);o.push(...w.slice(0,20-o.length))}return o.slice(0,20)};
 const mShow=id=>['mHome','mSes','mNote'].forEach(x=>$(x).hidden=x!==id);
 function start(L,ks){if(!L.length)return;ses={ks:ks||KS,q:L.slice(),n:L.length,ok:0,no:0,seen:new Set};show('prac');mShow('mSes');drawS()}
 function sw(c){const x=el('span',null,'sw');x.style.background=c;return x}
 function drawS(open){const c=ses.q[0];$('sOut').textContent='';
   $('sBar').style.width=100*ses.ok/ses.n+'%';$('sN').textContent=ses.ok+'/'+ses.n;
-  $('sG').textContent=c?c.g:'';$('sQ').textContent=c?c.q:'ඉවරයි! කාඩ් '+ses.n+' ම බැලුවා.'+(ses.no?' අමතක වුණු '+ses.no+' හෙට ආයෙත් එනවා.':'');$('sTap').textContent=c?'හරවන්න ඔබන්න':'ආපහු යන්න ඔබන්න';$('sTap').hidden=!!(c&&open);
+  $('sG').textContent=c?c.g:'';$('sQ').textContent=c?c.q:'ඉවරයි! කාඩ් '+ses.n+' ම බැලුවා.'+(ses.no?' අමතක වුණු '+ses.no+(ses.ks[0]==='pf'?' ඊළඟ සාධන දවසේ':' හෙට')+' ආයෙත් එනවා.':'');$('sTap').textContent=c?'හරවන්න ඔබන්න':'ආපහු යන්න ඔබන්න';$('sTap').hidden=!!(c&&open);
   $('sA').hidden=!(c&&open);if(c&&open)$('sA').replaceChildren(...(c.c?[sw(c.c)]:[]),c.a);
-  $('sBtn').hidden=$('sExtra').hidden=!(c&&open);if(c)$('sNote').hidden=!(c.p&&c.p.img);$('sTip').hidden=!sample;$('sMoreP').hidden=!!c}
+  $('sBtn').hidden=$('sExtra').hidden=!(c&&open);if(c)$('sNote').hidden=!(c.p&&c.p.img);$('sTip').hidden=!sample;$('sMoreP').hidden=!!c;$('sMore').textContent=ses.ks[0]==='pf'?'තව 5ක් කරන්න':'තව 20ක් කරන්න'}
 function rate(ok){const c=ses.q.shift();
   if(!ses.seen.has(c.id)){ses.seen.add(c.id);const o=rec(c),box=ok?(o&&o[3]?Math.min(o[0]+1,5):1):0,id='cards_'+c.k,d=S[id]||{};save(id,{kind:'cards',c:{...(d.c||{}),[c.id]:[box,add([1,7,16,30,45,60][box]),o?o[2]:TD(),TD()]}})}
   ses.ok++;if(!ok)ses.no++;drawS()}
@@ -298,8 +303,9 @@ function openNote(p,back){$('nT').textContent=p.no+'. '+p.name;$('nImg').replace
 function mem(){
   const all=mix(),got=k=>DK[k].cards.filter(c=>rec(c)&&rec(c)[0]>=1).length;
   $('mToday').textContent=all.length?'කාඩ් '+all.length+' · විනාඩි '+Math.max(1,Math.round(all.length/4))+' විතර':'අදට ඉවරයි';$('k1').classList.toggle('done',ready&&!all.length);$('mGoTo').hidden=!all.length;
+  {const f=today_('pf');$('k4').hidden=!f.length;$('pfInfo').textContent='කාඩ් '+f.length+' · කොළේ ලියලා ඊට පස්සේ හරවන්න';$('pfGo').disabled=!ready;$('pfGo').onclick=()=>start(today_('pf'),['pf'])}
   $('mBig').textContent=all.length?'අද කාඩ් '+all.length+' පටන් ගන්න':'තව කාඩ් 20ක් කරන්න';$('mBig').disabled=$('mGoTo').disabled=!ready;
-  $('mDecks').replaceChildren(...KS.map(k=>{const t=today_(k),b=el('button',null,'dk'),r=el('span',null,'bar'),i=el('i'),n=DK[k].cards.length;i.style.width=100*got(k)/n+'%';r.append(i);b.append(el('b',DK[k].name),el('b',t.length?'අද '+t.length:'✓'),el('span','මතක '+got(k)+' / '+n),r);b.disabled=!ready;b.onclick=()=>start(t.length?t:more([k]),[k]);return b}));
+  $('mDecks').replaceChildren(...KS.concat('pf').map(k=>{const t=today_(k),b=el('button',null,'dk'),r=el('span',null,'bar'),i=el('i'),n=DK[k].cards.length;i.style.width=100*got(k)/n+'%';r.append(i);b.append(el('b',DK[k].name),el('b',t.length?'අද '+t.length:k==='pf'?'ඊළඟ '+pfNext():'✓'),el('span','මතක '+got(k)+' / '+n),r);b.disabled=!ready;b.onclick=()=>start(t.length?t:more([k]),[k]);return b}));
   {const n=KS.flatMap(k=>DK[k].cards).filter(c=>rec(c)&&rec(c)[0]===0&&rec(c)[1]===add(1)).length;$('mTom').textContent=(n?'හෙට ආයෙත් එන අමතක වුණු කාඩ්: '+n+'. ':'')+'අමතක වුණොත් හෙට එනවා. මතක නම් සතියකින්, ඊට පස්සේ දවස් 16, 30, 45, 60 කින්.'}
   $('mNew').value=String(NEWN());$('mNew').disabled=!ready;
   if(!$('mAll').children.length)$('mAll').replaceChildren(...Object.values(MEM).map(d=>{const D=el('details');D.append(el('summary',d.name));d.g.forEach(([g,L])=>{const x=el('details');x.append(el('summary',g));L.forEach(([q,a,c])=>{const r=el('div',null,'qa');r.append(el('b',q));const v=el('div');v.append(...(c?[sw(c)]:[]),a);r.append(v);x.append(r)});D.append(x)});return D}),(()=>{const D=el('details');D.append(el('summary','Physics Practical'));PRAC.forEach(([u,L])=>{D.append(el('h3',u));L.forEach(p=>{const x=el('details');x.append(el('summary',(p.no?p.no+'. ':'')+p.name),el('p',p.f),el('p','ප්‍රවේශම: '+p.c,'mut'));if(p.fix)x.append(el('p','⚠ '+p.fix,'fx'));p.q.forEach(([q,a])=>{const r=el('div',null,'qa');r.append(el('b',q),el('div',a));x.append(r)});if(p.y)x.append(el('p','පසුගිය විභාග: '+p.y,'mut'));if(p.img){const b=el('button','මගේ නෝට් ('+p.img+')');b.onclick=()=>openNote(p,'mHome');x.append(b)}D.append(x)})});return D})())}

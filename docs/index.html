@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/L Biology කාඩ්</title><meta name="description" content="A/L ජීව විද්‍යාව: ඒකකය අනුව flashcards සහ MCQ, සිංහලෙන්.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b6b4f'/><path d='M25 75C25 40 45 25 78 22C78 58 60 76 25 75Z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1714);--soft:light-dark(#eaf4ef,#1a2722);--ink:light-dark(#10291f,#e8f3ee);--mut:light-dark(#50695f,#9db5ab);--line:light-dark(#cde0d7,#2d4038);--main:#0b6b4f;--link:light-dark(#0b6b4f,#74d3ae);--ok:light-dark(#0b6b4f,#74d3ae);--no:light-dark(#b52a2a,#ff9187)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Sinhala",system-ui,sans-serif;padding-bottom:88px;overflow-wrap:anywhere}
+.w{max-width:720px;margin:0 auto;padding-inline:16px}h1,h2,p{margin:0}h2{font-size:20px;margin:26px 0 8px}.mut{color:var(--mut);font-size:14px}a{color:var(--link)}[hidden]{display:none!important}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px}button{cursor:pointer}:focus-visible{outline:3px solid #ef9f27;outline-offset:2px}
+header{background:var(--main);color:#fff;padding:22px 0 24px}header h1{font-size:28px;line-height:1.25;font-weight:800}header p{color:#d9efe6}
+.big{width:100%;background:var(--main);border-color:var(--main);color:#fff;font-weight:800;font-size:18px;padding:15px;border-radius:16px;margin-top:18px}
+.bar{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}summary small{display:block;color:var(--mut);font-weight:400}summary .bar{margin-top:8px}
+.dk{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;background:var(--soft);border:0;margin-top:8px;padding:12px 14px}.dk span:last-child{color:var(--mut);white-space:nowrap}
+.soon{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+#top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0}
+#card{display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;min-height:max(280px,calc(100dvh - 300px));background:var(--soft);border:0;border-radius:24px;padding:24px 18px;text-align:center}
+#q{font-size:22px;line-height:1.5;font-weight:800}#a{font-size:18px;line-height:1.65;white-space:pre-wrap;text-align:start;border-top:2px solid var(--line);padding-top:14px}
+#rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#rate button{font-weight:700;font-size:17px;padding:14px 6px;border-width:2px}.no{color:var(--no);border-color:var(--no)}.ok{color:var(--ok);border-color:var(--ok)}
+#mq{font-size:19px;font-weight:600;background:var(--soft);border-radius:18px;padding:18px}#mo button{display:block;width:100%;text-align:start;margin-top:10px;padding:12px 14px}#mo .ok,#mo .no{border-width:2px;font-weight:600;opacity:1}#mw{margin-top:14px}
+#books li{margin:10px 0}ul{padding-inline-start:20px}
+nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}nav button{flex:1;max-width:220px;border:0;border-radius:0;border-top:3px solid transparent;min-height:58px;background:none;color:var(--mut)}nav [aria-current]{color:var(--link);font-weight:800;border-top-color:var(--link)}
+</style></head><body>
+<section id="cards"><header><div class="w"><h1>A/L Biology</h1><p id="sum"></p></div></header><div class="w">
+<button class="big" id="go"></button><p style="margin-top:12px"><label>දවසකට අලුත් කාඩ් <select id="n"><option>10</option><option>20</option><option>40</option></select></label></p>
+<h2>ඒකක</h2><div id="units"></div><p class="mut" style="margin-top:16px" id="save"></p></div></section>
+<section id="ses" hidden><div class="w"><div id="top"><button id="x" aria-label="වහන්න">✕</button><span class="bar"><i id="pb"></i></span><b id="cnt"></b></div>
+<button id="card"><span class="mut" id="g"></span><span id="q"></span><span id="a" hidden></span><span class="mut" id="tap"></span></button>
+<div id="rate" hidden><button class="no" id="no">✗ අමතකයි</button><button class="ok" id="yes">✓ මතකයි</button></div></div></section>
+<section id="mcq" hidden><div class="w"><div id="mhome"><h2>MCQ</h2><p class="mut">වරකට ප්‍රශ්න 10ක් දක්වා, මිශ්‍ර පිළිවෙළට. උත්තරය තේරුවම හේතුව පේනවා.</p><div id="ml"></div></div>
+<div id="mrun" hidden><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0"><button id="mx">← ආපහු</button><b id="mn"></b></div><div id="mq" tabindex="-1"></div><div id="mo"></div><p id="mw" aria-live="polite"></p><button class="big" id="mnext" hidden></button></div></div></section>
+<section id="books" hidden><div class="w"><h2>පොත් සහ syllabus</h2><ul id="bl"></ul><p class="mut">මේ site එක NIE එකේ නිල site එකක් නෙවෙයි. කාඩ් හැදුවේ syllabus එකයි Grade 12 resource book එකයි අනුව, අලුත් වචන වලින්. සැකයක් ආවොත් පොත බලන්න.</p></div></section>
+<nav aria-label="ප්‍රධාන"><button data-t="cards">කාඩ්</button><button data-t="mcq">MCQ</button><button data-t="books">පොත්</button></nav>
+<script src="unit1.js"></script><script src="unit2.js"></script>
+<script>
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const NAMES=['','','','පරිණාමය සහ ජීවීන්ගේ විවිධත්වය','ශාක ආකාරය සහ කෘත්‍යය','සත්ත්ව ආකාරය සහ කෘත්‍යය','ප්‍රවේණිය','අණුක ජීව විද්‍යාව සහ DNA තාක්ෂණය','පාරිසරික ජීව විද්‍යාව','ක්ෂුද්‍රජීව විද්‍යාව','ව්‍යවහාරික ජීව විද්‍යාව'];
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hash=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='albio1';let S={n:20,c:{}},canSave=true;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.c)S=o;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
+BIO.forEach(u=>u.d=u.decks.map(([g,L])=>({g,c:L.map(([q,a])=>({g,q,a,id:u.u+hash(q)}))})));
+const ALL=BIO.flatMap(u=>u.d.flatMap(d=>d.c)),known=L=>L.filter(c=>S.c[c.id]?.[0]>=2).length;
+// S.c[id] = [box, ඊළඟ දිනය, පළමු දිනය]
+const due=L=>L.filter(c=>S.c[c.id]&&S.c[c.id][1]<=day()),fresh=L=>L.filter(c=>!S.c[c.id]);
+const todays=()=>due(ALL).concat(fresh(ALL).slice(0,Math.max(0,S.n-ALL.filter(c=>S.c[c.id]?.[2]===day()).length)));
+const bar=(a,b)=>{const s=el('span',null,'bar'),i=el('i');i.style.width=100*a/b+'%';s.append(i);return s};
+function home(){const t=todays();
+  $('sum').textContent='මතක කාඩ් '+known(ALL)+' / '+ALL.length;$('go').textContent=t.length?'අද කාඩ් '+t.length+' පටන් ගන්න':'අදට ඉවරයි. තව 20ක් කරන්න';
+  $('go').onclick=()=>start(t.length?t:(fresh(ALL).length?fresh(ALL):mix(ALL)).slice(0,20));$('n').value=S.n;
+  $('save').textContent=canSave?'ඔයාගේ ප්‍රගතිය save වෙන්නේ මේ phone එකේ, මේ browser එකේ විතරයි.':'මේ browser එකේ save වෙන්නේ නැහැ. Private mode එකෙන් එළියට එන්න.';
+  const op=[...$('units').querySelectorAll('details[open]')].map(d=>d.dataset.u);
+  $('units').replaceChildren(...BIO.map(u=>{const L=u.d.flatMap(d=>d.c),d=el('details'),s=el('summary',u.u+'. '+u.name);d.dataset.u=u.u;d.open=op.includes(String(u.u));s.append(el('small',u.en+' · මතක '+known(L)+' / '+L.length),bar(known(L),L.length));d.append(s);
+    u.d.forEach(k=>{const b=el('button',null,'dk');b.append(el('span',k.g),el('span',known(k.c)+' / '+k.c.length));b.onclick=()=>{const w=due(k.c).concat(fresh(k.c));start(w.length?w:mix(k.c))};d.append(b)});return d}),
+    ...NAMES.map((n,i)=>[n,i]).filter(([n,i])=>n&&!BIO.some(u=>u.u===i)).map(([n,i])=>el('div',i+'. '+n+' · ළඟදීම','soon')))}
+let R=null;
+function show(id){document.querySelectorAll('body>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.dataset.t===(id==='ses'?'cards':id)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+function start(L){R={q:[...L],n:L.length,ok:0,seen:new Set};show('ses');draw()}
+function draw(open){const c=R.q[0];$('pb').style.width=100*R.ok/R.n+'%';$('cnt').textContent=R.ok+'/'+R.n;$('g').textContent=c?c.g:'';$('q').textContent=c?c.q:'ඉවරයි! කාඩ් '+R.n+' ම බැලුවා.';$('a').hidden=$('rate').hidden=!(c&&open);$('a').textContent=c&&open?c.a:'';$('tap').hidden=!!(c&&open);$('tap').textContent=c?'උත්තරය බලන්න ඔබන්න':'ආපහු යන්න ඔබන්න'}
+function rate(ok){const c=R.q.shift();if(!R.seen.has(c.id)){R.seen.add(c.id);const o=S.c[c.id],b=ok?(o?Math.min(o[0]+1,6):2):0;S.c[c.id]=[b,day([1,2,4,8,15,25,30][b]),o?o[2]:day()];put()}if(ok)R.ok++;else R.q.splice(Math.min(6,R.q.length),0,c);draw();scrollTo(0,0)}
+const end=()=>{R=null;home();show('cards')};
+$('card').onclick=()=>{if(!R.q.length)end();else if($('a').hidden)draw(true)};$('yes').onclick=()=>rate(true);$('no').onclick=()=>rate(false);$('x').onclick=end;$('n').onchange=()=>{S.n=+$('n').value;put();home()};
+let M=null;
+const mhome=()=>{M=null;$('mhome').hidden=false;$('mrun').hidden=true;scrollTo(0,0)};
+[...BIO.map(u=>['ඒකකය '+u.u+': '+u.name,u.mcq]),['ඔක්කොම මිශ්‍ර කරලා',BIO.flatMap(u=>u.mcq)]].forEach(([n,L])=>{const b=el('button',null,'dk');b.append(el('span',n),el('span','ප්‍රශ්න '+L.length));b.onclick=()=>{M={L:mix(L).slice(0,10),i:0,ok:0};$('mhome').hidden=true;$('mrun').hidden=false;mdraw()};$('ml').append(b)});
+function mdraw(){const [q,o,why]=M.L[M.i];$('mn').textContent=(M.i+1)+' / '+M.L.length;$('mq').textContent=q;$('mw').textContent='';$('mnext').hidden=true;
+  $('mo').replaceChildren(...mix(o).map((t,i)=>{const b=el('button','('+(i+1)+') '+t);b.dataset.r=t===o[0]?1:0;b.onclick=()=>{const r=b.dataset.r==='1';if(r)M.ok++;[...$('mo').children].forEach(k=>{k.disabled=true;if(k.dataset.r==='1')k.className='ok'});if(!r)b.className='no';$('mw').textContent=(r?'හරි. ':'වැරදියි. ')+why;$('mnext').textContent=M.i<M.L.length-1?'ඊළඟ ප්‍රශ්නය':'ලකුණු බලන්න';$('mnext').hidden=false};return b}));scrollTo(0,0)}
+$('mnext').onclick=()=>{if(M.i>=M.L.length)return mhome();M.i++;if(M.i<M.L.length)return mdraw();$('mn').textContent='';$('mq').textContent='ලකුණු '+M.ok+' / '+M.L.length;$('mo').replaceChildren();$('mw').textContent='';$('mnext').textContent='ආපහු';scrollTo(0,0)};$('mx').onclick=mhome;
+[['NIE: Biology Grade 12 Resource Book (English)','https://nie.lk/pdffiles/other/eGr12OM%20BioResoBook.pdf'],['Grade 12, 13 Resource Books සහ Practical Handbook (English)','https://e-kalvi.com/?p=3433'],['NIE: ඒකකය 10 Resource Book (සිංහල)','http://www.nie.lk/pdffiles/other/sOMGr13%20Biology%20Resource%20Book%20Unit%2010.pdf'],['NIE: Biology syllabus 2017 (English)','http://www.nie.lk/pdffiles/tg/AL_Syl%20Biology2017.pdf'],['විභාග දෙපාර්තමේන්තුව: marking schemes සහ evaluation reports','https://www.doenets.lk/evaluationreports']].forEach(([n,h])=>{const l=el('li'),a=el('a',n);a.href=h;a.target='_blank';a.rel='noopener';l.append(a);$('bl').append(l)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{R=null;if(b.dataset.t==='mcq')mhome();home();show(b.dataset.t)});
+home();show('cards');
+</script></body></html>

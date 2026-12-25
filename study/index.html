@@ -50,6 +50,7 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 <div class="w">
 <div class="task" id="k1"><span class="ck" aria-hidden="true"></span><h2>මතකය</h2><p id="mToday"></p><button class="main" id="mGoTo">පටන් ගන්න</button></div>
 <div class="task" id="k4" hidden><span class="ck" aria-hidden="true"></span><h2>සාධන</h2><p id="pfInfo"></p><button class="main" id="pfGo">පටන් ගන්න</button></div>
+<div class="task" id="k5" hidden><span class="ck" aria-hidden="true"></span><h2>දවසේ Combined</h2><p id="csInfo"></p><button class="main" id="csGo">බලන්න</button></div>
 <div class="task" id="k2"><span class="ck" aria-hidden="true"></span><h2 id="hName">පාඩම</h2><p id="hInfo"></p><button class="main go" id="hGo">පටන් ගන්න</button></div>
 <div class="task" id="k3"><span class="ck" aria-hidden="true"></span><h2>පත්‍රය</h2><p id="pName"></p><button id="pGo">බලන්න</button></div>
 <details id="mvBox" hidden><summary>වෙන phone එකකට progress ගෙනියන්න</summary>
@@ -97,9 +98,9 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 .wrap{flex-wrap:wrap;overflow:visible}
 #clock{font-size:54px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.li{border-bottom:1px solid var(--line);padding:10px 0}form p{margin:10px 0}label{display:block;font-size:14px;color:var(--mut)}textarea{width:100%}input[type=number]{width:100px}
 </style>
-<div class="seg wrap" id="pg"><button data-g="plan">සැලැස්ම</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="old">Past papers</button><button data-g="ess">රචනා ලකුණු</button></div>
+<div class="seg wrap" id="pg"><button data-g="plan">සැලැස්ම</button><button data-g="ess">ලකුණු</button><button data-g="pb">Part B</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="old">Past papers</button></div>
 <div data-pane="plan">
-<h2>පත්‍ර කාලසටහන</h2><p class="mut">විෂයක් ඉවර වුණාට පස්සේ විතරයි ඒකේ පත්‍රයක්. ජන. 7–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers.</p><p class="mut" id="psNote"></p><div id="psList"></div>
+<h2>පත්‍ර කාලසටහන</h2><p class="mut">විෂයක් ඉවර වුණාට පස්සේ විතරයි ඒකේ පත්‍රයක්. ජන. 9–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers. ජූලි 5 ඉඳන් විභාග වෙලාවටම.</p><p class="mut" id="psNote"></p><div id="psList"></div>
 <h2>සතියේ පත්‍රය</h2><p class="mut">මේ සතියේ කළ පාඩම් වලින් ප්‍රශ්න 12ක්. පැය 1½.</p><p style="margin-top:8px"><button class="main" id="wGo">සතියේ පත්‍රය අරින්න</button></p>
 <h2>මාසේ පත්‍රය</h2><p class="mut">මාසේ කළ පාඩම් වලින් ප්‍රශ්න 24ක්. පැය 3.</p><p style="margin-top:8px"><button id="mGo">මාසේ පත්‍රය අරින්න</button></p>
 </div>
@@ -110,7 +111,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 <p class="no" id="eErr" aria-live="polite"></p><p id="why" class="mut" style="margin-top:14px"></p><div id="errList"></div>
 </div>
 <div data-pane="old">
-<h2>Past papers සහ marking schemes</h2><p class="mut">සිංහල මාධ්‍ය. Pastpapers.wiki එකේ PDF.</p>
+<h2>Past papers සහ marking schemes</h2><p class="mut">සිංහල මාධ්‍ය. Combined 2011–2018 ඒවා පරණ syllabus එකේ.</p>
 <div class="seg" id="pseg"></div><div id="plist"></div>
 <h2>පාඩම් සහ පොත්</h2><div id="links"></div>
 </div>
@@ -146,9 +147,29 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 </details>
 <div id="hist"></div>
 </div>
+<div data-pane="pb">
+<style>
+.box{background:var(--soft);border-radius:18px;padding:16px;margin:16px 0}.box h2{margin:0 0 6px}.box .row{align-items:end;gap:8px 16px;margin-top:10px}.box ul{margin:6px 0}
+.pbr+p{margin-top:16px}.pbr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pbr>b{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--soft);color:var(--mut)}.pbr.in>b{background:var(--blue);color:#fff}.pbr h3{line-height:1.4}.pbr small{display:block;color:var(--mut);font-size:14px;line-height:1.5}.pbr .me{color:var(--link);font-weight:600}
+</style>
+<div class="box" id="csBox" hidden><h2 id="csT">දවසේ Combined</h2><ul id="csL"></ul>
+<div class="row" id="csA"></div>
+<form id="csF"><div class="row"><p><label for="csG">Part B ලකුණු (150න්)</label><input id="csG" type="number" inputmode="numeric" min="0" max="150"></p><p><label for="csM">විනාඩි</label><input id="csM" type="number" inputmode="numeric" min="1" max="180"></p><button class="main">ඉවරයි</button></div></form><p class="no" id="csE" aria-live="polite"></p></div>
+<h2>Part B: මොන 5ද?</h2><p class="mut" id="pbWhy"></p>
+<div class="seg" id="pbseg"><button data-p="P">Pure</button><button data-p="A">Applied</button></div><div id="pbL"></div>
+<details><summary>වෙන පත්‍රයක Part B ලකුණු දාන්න</summary><form id="pbF"><p><label for="pbQ">ප්‍රශ්නය</label><select id="pbQ"></select></p><div class="row" style="align-items:end"><p><label for="pbG">ලකුණු (150න්)</label><input id="pbG" type="number" inputmode="numeric" min="0" max="150"></p><p><label for="pbM">විනාඩි</label><input id="pbM" type="number" inputmode="numeric" min="1" max="180"></p><button>Save කරන්න</button></div></form><p class="no" id="pbE" aria-live="polite"></p></details>
+<details><summary>මේ පිළිවෙළ එන්නේ කොහෙන්ද?</summary><p class="mut">විභාග දෙපාර්තමේන්තුවේ <a href="https://www.doenets.lk/images/resources/EVRE/10%20-%20Combind%20Maths%20Evalution%20Report%202018%20(S)_1703845182891.pdf" target="_blank" rel="noopener">2018 ඇගයීම් වාර්තාවෙන්</a>. "පහසුතාව" කියන්නේ ඒ ප්‍රශ්නය තෝරපු අය සාමාන්‍යයෙන් ගත්ත ලකුණු ප්‍රතිශතය. "114+" කියන්නේ 150න් 114ක් හෝ ඊට වැඩියෙන් ගත්ත අය. ඒක පරණ syllabus එකේ එක අවුරුද්දක් විතරයි. ඒ නිසා ඔයාගේ ලකුණු දාගෙන යද්දී පිළිවෙළ ඒ අනුව හැදෙනවා: ලකුණු වැඩි, විනාඩි 22ට අඩු ඒවා උඩට එනවා.</p></details>
+</div>
 <div data-pane="ess">
-<h2>රචනා පත්‍රවල ලකුණු</h2>
-<form id="markForm" class="row"><p><label for="mType">පත්‍රය</label><select id="mType"><option>Maths I</option><option>Maths II</option><option>Physics II</option><option>Chemistry II</option></select></p>
+<h2>ඉලක්කය: තුනටම 95</h2><p class="mut" id="gW"></p><div id="gL"></div><p id="gF" style="margin-top:10px;font-weight:600"></p>
+<details><summary>ඇයි මේ ලකුණු?</summary><ul>
+<li>2018 Combined Maths වලට පෙනී සිටි 35,696න් 91ක් හෝ ඊට වැඩියෙන් ගත්තේ 135 දෙනයි. සාමාන්‍යය 41ක් විතර.</li>
+<li>Z ලකුණ කියන්නේ විෂය තුනේ Z වල සාමාන්‍යය. 2018 බෙදීමට අනුව Combined වලට 100ක් ගත්තත් ඒකේ Z 2.6ක් විතරයි. ඒ නිසා තුනම උඩ තියෙන්න ඕන.</li>
+<li>Physics, Chemistry: MCQ එකක් = අවසන් ලකුණු 1යි. රචනා පත්‍රයේ 100න් 2ක් = අවසන් ලකුණු 1යි.</li>
+<li>Combined: Part A ලකුණු 250යි, ප්‍රශ්න 10ම අනිවාර්යයි. Part B ලකුණු 750යි, 7න් 5ක්.</li>
+<li>මේ ඉලක්ක නිල ලකුණු සීමා නෙවෙයි, මේ දත්ත බලලා හදපු ඒවා.</li></ul></details>
+<h2>රචනා පත්‍රවල ලකුණු</h2><p class="mut">MCQ ලකුණු දාන්නේ MCQ කොටසින්.</p>
+<form id="markForm" class="row" style="align-items:end"><p><label for="mType">පත්‍රය</label><select id="mType"><option value="Maths I">Pure</option><option value="Maths II">Applied</option><option value="Physics II">Physics රචනා</option><option value="Chemistry II">Chemistry රචනා</option></select></p>
 <p><label for="mGot">ලකුණු</label><input id="mGot" type="number" min="0"></p><p><label for="mMax">මුළු ලකුණු</label><input id="mMax" type="number" min="1" value="100"></p><button>Save කරන්න</button></form>
 <p class="no" id="mErr" aria-live="polite"></p><div id="marks"></div></div>
 </div></section>
@@ -197,27 +218,42 @@ const SUB={P1:'Pure',P2:'Applied',Ph:'Physics',Ch:'Chemistry',D:'දුර්ව
 const WEAK=['Ph_5','Ph_6','Ph_7','Ph_8','Ch_13','P1_14','P1_15'];
 const rng=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>p+'_'+(a+i));
 const PLAN=[
-['2026-12-25','සංකීර්ණ සංඛ්‍යා 1: මූලික, නෝට්ස්, අමාරු',['P1_10','P1_18','P1_16']],
-['2026-12-26','Pure ඉතිරි ටික ඔක්කොම',['P1_17','P1_4','P1_5','P1_6','P1_8','P1_9','P1_11','P1_12','P1_13']],
-['2026-12-27','Applied ඔක්කොම',['P2_5','P2_0','P2_1','P2_2','P2_3','P2_4','P2_11','P2_8','P2_6','P2_7','P2_9','P2_10']],
+['2026-12-25','සංකීර්ණ සංඛ්‍යා: මූලික',['P1_10']],
+['2026-12-26','සංකරණ, ද්විපද, ඊට පස්සේ Pure ඉතිරි ටික',['P1_11','P1_9','P1_4','P1_5','P1_6','P1_8','P1_12','P1_13']],
+['2026-12-27','Applied: ස්ථිතිකය, ගුරුත්ව කේන්ද්‍රය, ගතිකය',['P2_0','P2_1','P2_2','P2_3','P2_4','P2_11','P2_6','P2_7','P2_5','P2_8','P2_9','P2_10']],
 ['2026-12-28','සරල රේඛා, මුල ඉඳන්',['P1_14','D_5']],
 ['2026-12-29','වෘත්ත, මුල ඉඳන්',['P1_15','D_6']],
-['2026-12-30','Physics: ස්ථිති විද්‍යුතය, චුම්බක',['Ph_5','D_0','Ph_6','D_1']],
-['2026-12-31','Physics: ධාරා, ඉලෙක්ට්‍රොනික්',['Ph_7','D_2','Ph_8','D_3']],
-['2027-01-01','Physics: යාන්ත්‍ර, තරංග, තාපය',rng('Ph',0,3)],
-['2027-01-02','Physics: ඉතිරි ටික',['Ph_4','Ph_9','Ph_10']],
-['2027-01-03','Chemistry: කර්මාන්ත, පරිසර, පරමාණුව, බන්ධන',['Ch_13','D_4','Ch_0','Ch_1']],
-['2027-01-04','Chemistry: ගණනය, ශක්තිය, මූලද්‍රව්‍ය, කාබනික',rng('Ch',2,7)],
-['2027-01-05','Chemistry: ඉතිරි ටික',rng('Ch',8,12)]];
-// පත්‍ර: විෂයක් ඉවර වුණාට පස්සේ විතරයි (FIRSTP); ජන. 7-31 ගෙදර චක්‍රය; පෙබ. ඉඳන් class (සෙන., ඉරි.) + ගෙදර A/B සති
-const FIRSTP={'2026-12-28':'Combined Applied (පැය 3)','2026-12-30':'Combined Pure (පැය 3)','2027-01-03':'Physics MCQ (පැය 2)','2027-01-06':'Chemistry MCQ (පැය 2)'};
-const PS=(()=>{const L=[],C=['Combined Pure (පැය 3) + Applied (පැය 3)','Combined වැරදි හදනවා','Chemistry MCQ + රචනා','Chemistry වැරදි හදනවා','Physics MCQ + රචනා','Physics වැරදි, දුර්වල units','Past paper එකක් + වැරදි පොත; හවස විවේකය'];
-  const F=x=>['Class: Physics paper','Class papers වල වැරදි හදනවා. සැහැල්ලු දවසක්',x?'Combined: past Pure + අමාරු Applied':'Combined: අමාරු Pure + past Applied','Combined වැරදි + Chemistry MCQ ('+(x?'past':'class')+')','Chemistry රචනා ('+(x?'class':'past')+') + වැරදි','Physics: '+(x?'past MCQ + class රචනා':'class MCQ + past රචනා')+' + වැරදි','Class: Combined + Chemistry'];
+['2026-12-30','Physics: ස්ථිති විද්‍යුතය',['Ph_5','D_0']],
+['2026-12-31','Physics: චුම්බක ක්ෂේත්‍ර',['Ph_6','D_1']],
+['2027-01-01','Physics: ධාරා විද්‍යුතය',['Ph_7','D_2']],
+['2027-01-02','Physics: ඉලෙක්ට්‍රොනික විද්‍යාව',['Ph_8','D_3']],
+['2027-01-03','Physics: මිනුම්, යාන්ත්‍ර, තරංග, තාපය',rng('Ph',0,3)],
+['2027-01-04','Physics: ඉතිරි ටික',['Ph_4','Ph_9','Ph_10']],
+['2027-01-05','Chemistry: කර්මාන්ත, පරිසර, පරමාණුව, බන්ධන',['Ch_13','D_4','Ch_0','Ch_1']],
+['2027-01-06','Chemistry: ගණනය, ශක්තිය, මූලද්‍රව්‍ය, කාබනික',rng('Ch',2,7)],
+['2027-01-07','Chemistry: ඉතිරි ටික',rng('Ch',8,12)]];
+// පත්‍ර: විෂයක් ඉවර වුණාට පස්සේ විතරයි (FIRSTP); ජන. 9-31 ගෙදර චක්‍රය; පෙබ. ඉඳන් class + ගෙදර (සති 2කට past අවුරුද්දක්); ජූලි 5 ඉඳන් විභාග වෙලාවට
+const FIRSTP={'2026-12-28':'Combined Applied 2019 (පැය 3)','2026-12-30':'Combined Pure 2019 (පැය 3)','2027-01-05':'Physics MCQ 2019 (පැය 2)','2027-01-08':'Chemistry MCQ 2019 (පැය 2)'};
+const PS=(()=>{const L=[],K6='Class: Combined + Chemistry',K0='Class: Physics paper',
+  CY=[2024,2025,2026,2019,2020,2021,2022,2023,2024,2025,2026],SY=[2023,2024,2025,2026,2019,2020,2021,2022,2023,2024,2025];
+  const J=n=>{const y=2020+Math.floor(n/7);return['Combined '+y+': Pure (පැය 3) + Applied (පැය 3)','Combined වැරදි + ඉතිරි වුණු Part B ප්‍රශ්න','Chemistry '+y+': MCQ + රචනා','Chemistry වැරදි හදනවා','Physics '+y+': MCQ + රචනා','Physics වැරදි, දුර්වල units','වැරදි පොත; හවස විවේකය'][n%7]};
+  const W=(s,d)=>{const x=s%2,h=s>>1,c=CY[h],y=SY[h];return[K0,'Class papers වල වැරදි හදනවා. සැහැල්ලු දවසක්',x?'Combined: Pure '+c+' + අමාරු Applied':'Combined: අමාරු Pure + Applied '+c,'Combined වැරදි + Chemistry MCQ ('+(x?y:'class')+')','Chemistry රචනා ('+(x?'class':y)+') + වැරදි','Physics: '+(x?'MCQ '+y+' + class රචනා':'class MCQ + රචනා '+y)+' + වැරදි',K6][d]};
+  const Z=[K0,'Combined අලුත් පත්‍රයක්: Pure + Applied, විභාග වෙලාවටම','Combined වැරදි හදනවා','Physics අලුත් පත්‍රයක්: MCQ + රචනා, විභාග වෙලාවටම','Chemistry අලුත් පත්‍රයක්: MCQ + රචනා, විභාග වෙලාවටම','Physics, Chemistry වැරදි + වැරදි පොත',K6];
   let n=0,m=0;
   for(let d=new Date(2026,11,26);d<=new Date(2027,7,2);d.setDate(d.getDate()+1)){const k=key(d),w=d.getDay();
-    if(k<'2027-01-07'){if(FIRSTP[k])L.push([k,FIRSTP[k]])}
-    else if(k<'2027-02-01')L.push([k,C[n++%7]]);
-    else L.push([k,'සතිය '+'AB'[Math.floor(m/7)%2]+' · '+F(Math.floor(m++/7)%2)[w]])}return L})();
+    if(k<'2027-01-09'){if(FIRSTP[k])L.push([k,FIRSTP[k]])}
+    else if(k<'2027-02-01')L.push([k,J(n++)]);
+    else if(k<'2027-07-05')L.push([k,W(Math.floor(m++/7),w)]);
+    else L.push([k,k<'2027-07-26'?Z[w]:'අලුත් දේවල් නැහැ: කාඩ්, සූත්‍ර, වැරදි පොත. රෑට පැය 8ක් නින්ද'])}return L})();
+// ඉලක්කය: පත්‍ර වර්ග 6, කාල 4 (ලකුණු: රචනා 100න්, MCQ 50න්)
+const GN=[['Maths I','Pure',100],['Maths II','Applied',100],['Physics MCQ','Physics MCQ',50],['Physics II','Physics රචනා',100],['Chemistry MCQ','Chemistry MCQ',50],['Chemistry II','Chemistry රචනා',100]];
+const GOAL=[['2027-01-31','ජනවාරි 31 වෙද්දී',[75,75,46,78,47,80]],['2027-03-31','මාර්තු 31 වෙද්දී',[83,83,47,83,48,85]],['2027-05-31','මැයි 31 වෙද්දී',[90,90,48,88,49,89]],['2027-08-31','විභාගයට',[95,95,49,92,49,92]]];
+// Part B: 2018 නිල ඇගයීම් වාර්තාව [තෝරපු %, සාමාන්‍ය ලකුණු %, 114-150 ගත්ත %]
+const TPB={P:{11:'වර්ගජ, බහුපද',12:'සංයෝජන, ශ්‍රේණි',13:'න්‍යාස, සංකීර්ණ',14:'අවකලනය, ප්‍රස්තාර',15:'අනුකලනය',16:'රේඛා, වෘත්ත',17:'ත්‍රිකෝණමිතිය'},A:{11:'V–t, සාපේක්ෂ ප්‍රවේගය',12:'නිව්ටන් නියම, වෘත්ත චලිතය',13:'සරල අනුවර්තී චලිතය',14:'දෛශික, බල',15:'දඬු, රාමු සැකිලි',16:'ගුරුත්ව කේන්ද්‍රය',17:'සම්භාවිතාව, සංඛ්‍යානය'}};
+const F18={P:{11:[96,54,14],12:[80,40,6],13:[69,39,6],14:[92,49,20],15:[81,49,22],16:[32,35,12],17:[57,40,14]},A:{11:[73,46,15],12:[86,58,22],13:[72,35,15],14:[89,44,12],15:[93,59,32],16:[69,67,49],17:[55,39,11]}};
+const PN={P:'Pure',A:'Applied'},EVR='https://www.doenets.lk/images/resources/EVRE/10%20-%20Combind%20Maths%20Evalution%20Report%202018%20(S)_1703845182891.pdf',PU=x=>x==='EVR'?EVR:'https://pastpapers.wiki/'+x;
+// දවසේ Combined: පරණ පත්‍රයක් දවස් 10කට බෙදලා (Part A 2 + Part B 1), Pure/Applied සහ පාඩම් මාරුවෙන් මාරුවට
+const CS0='2027-01-09',CS1='2027-07-26',OY=[2018,2017,2016,2015,2014,2013,2012,2011],DB=[['P',15],['A',16],['P',14],['A',15],['P',11],['A',12],['P',17],['A',11],['P',0],['A',0]],R5={P:[13,12,16],A:[14,17,13]};
 const LEARN=[
 ['ස්ථිති විද්‍යුතය',['E දෛශිකයක්, V අදිශයක්. ක්ෂේත්‍ර එකතු කරද්දී දිශාව බලන්න ඕන, විභව එකතු කරද්දී ලකුණ විතරයි.','සමතුලිත සන්නායකයක් ඇතුළේ E = 0, ඒත් V ශුන්‍ය වෙන්න ඕන නැහැ; V ඇතුළෙදි නියතයි.','ගවුස් ප්‍රමේයය හැම සංවෘත පෘෂ්ඨයකටම හරි. E සොයන්න ලේසි වෙන්නේ සමමිතිය තියෙද්දී විතරයි.','ධාරිත්‍රකයක බැටරිය සම්බන්ධ නම් V නියතයි, ගැලෙව්වම Q නියතයි. හැම පාරවිද්‍යුත ප්‍රශ්නයක්ම මෙතනින් පටන් ගන්නවා.']],
 ['චුම්බක ක්ෂේත්‍ර',['චුම්බක බලය හැම වෙලේම ප්‍රවේගයට ලම්බයි. ඒ නිසා කාර්යයක් කරන්නේ නැහැ; වේගය නෙවෙයි, දිශාව විතරයි වෙනස් කරන්නේ.','ඉලෙක්ට්‍රෝනයකට ෆ්ලෙමිංග් නියමය දාද්දී ධාරාවේ දිශාව ඉලෙක්ට්‍රෝනය යන දිශාවට විරුද්ධයි.','හෝල් වෝල්ටීයතාව ස්ථාවර වෙන්නේ විද්‍යුත් බලය චුම්බක බලයට සමාන වුණාම.','සමාන දිශාවට යන ධාරා ආකර්ෂණය වෙනවා, විරුද්ධ දිශාවට යන ඒවා විකර්ෂණය වෙනවා.']],
@@ -261,17 +297,49 @@ function render(){
   mem();
   const pt=PS.find(p=>p[0]===now),pn=PS.find(p=>p[0]>now),pd=pt&&S['ps_'+now]&&S['ps_'+now].done;
   $('pName').textContent=pt?pt[1]:pn?'අද නැහැ. ඊළඟ එක '+pn[0].slice(5).replace('-','/')+': '+pn[1]:'';$('k3').classList.toggle('done',!!pd||!pt);
-  const left_=['k1','k4','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!(k==='k4'&&$(k).hidden)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න.':'හොඳයි. දැන් විවේක ගන්න.';
+  k5(pt);
+  const left_=['k1','k4','k5','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!((k==='k4'||k==='k5')&&$(k).hidden)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න. ඉලක්කය: තුනටම 95.':'හොඳයි. දැන් විවේක ගන්න.';
   ['k1','k2','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
   const psDone=k=>!!S['ps_'+k]?.done,missed=PS.filter(p=>p[0]<now&&!psDone(p[0])).length;
   $('psNote').textContent='කළ පත්‍ර '+PS.filter(p=>psDone(p[0])).length+(missed?' · මඟ හැරුණු '+missed:'');
   $('psList').replaceChildren(...PS.filter(p=>p[0]>=now).slice(0,7).map(([k,t])=>{const d=el('div',null,'li'),done=psDone(k),b=el('button',done?'✓ කළා':'කළා කියලා දාන්න');d.append(el('div',(k===now?'අද':k)+' · '+t),b);b.setAttribute('aria-pressed',done);b.disabled=!ready;b.onclick=()=>{save('ps_'+k,{kind:'ps',done:!done});render()};return d}));
-  $('marks').replaceChildren(...it.filter(e=>e[1].kind==='mark').sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20).map(([,v])=>el('div',v.date+' · '+v.type+(v.name?' '+v.name:'')+': '+v.got+'/'+v.max,'li')));
-  mcq();
+  $('marks').replaceChildren(...it.filter(e=>e[1].kind==='mark').sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20).map(([,v])=>el('div',v.date+' · '+(GN.find(g=>g[0]===v.type)||[0,v.type])[1]+(v.name?' '+v.name:'')+': '+v.got+'/'+v.max,'li')));
+  mcq();goal();comb(pt);
   const er=it.filter(e=>e[1].kind==='err'),cnt={};er.forEach(([,v])=>cnt[v.why]=(cnt[v.why]||0)+1);
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];$('why').textContent=top?'වැඩිපුරම වෙන්නේ: '+top[0]+' ('+top[1]+')':'තවම වැරදි ලියලා නැහැ.';
   $('errList').replaceChildren(...er.filter(e=>!e[1].fixed).sort((a,b)=>a[1].due.localeCompare(b[1].due)).map(([id,v])=>{const d=el('div',null,'li');d.append(el('div',v.text),el('div',v.why+' · ආයෙත්: '+v.due,v.due<=now?'no':'mut'));const b=el('button','හරි ගියා');b.onclick=()=>{save(id,{...v,fixed:true});render()};d.append(b);return d}));
   document.querySelectorAll('#hGo,#wGo,#mGo,#weakGo,.t,form button').forEach(b=>b.disabled=!ready)}
+// ඉලක්කය
+function goal(){const now=TD(),g=GOAL.find(x=>x[0]>=now)||GOAL[3],av=(ty,m)=>{const v=Object.entries(S).filter(e=>e[1].kind==='mark'&&e[1].type===ty).sort((a,b)=>a[0].localeCompare(b[0])).slice(-3).map(e=>m*e[1].got/e[1].max);return v.length?v.reduce((a,b)=>a+b)/v.length:null},f=x=>String(Math.round(x*10)/10);
+  const A=GN.map(([ty,,m])=>av(ty,m));$('gW').textContent=g[1]+' ගන්න ඕන ලකුණු. "ඔයා" කියන්නේ අන්තිම පත්‍ර 3 සාමාන්‍යය.';
+  $('gL').replaceChildren(...GN.map(([,n,m],i)=>{const a=A[i],q=g[2][i],d=el('div',null,'hb'),br=el('span',null,'bar'),b=el('i');b.style.width=(a==null?0:100*a/m)+'%';if(a!=null&&a>=q)b.style.background='var(--ok)';br.style.position='relative';const k=el('i');k.style.cssText='position:absolute;inset-block:0;width:3px;background:var(--ink);left:calc('+100*q/m+'% - 2px)';br.append(b,k);d.append(el('b',n+(m===50?' (50න්)':'')),el('span',(a==null?'':'ඔයා '+f(a)+' · ')+'ඉලක්කය '+q,a!=null&&a>=q?'ok':''),br);return d}));
+  const F=[['Combined',A[0]!=null&&A[1]!=null?(A[0]+A[1])/2:null],['Physics',A[2]!=null&&A[3]!=null?A[2]+A[3]/2:null],['Chemistry',A[4]!=null&&A[5]!=null?A[4]+A[5]/2:null]].filter(x=>x[1]!=null);
+  $('gF').textContent=F.length?'මේ ලකුණු අනුව අවසන් ලකුණු: '+F.map(x=>x[0]+' '+f(x[1])).join(' · '):''}
+// දවසේ Combined + Part B තේරීම. S.cs={n,last}; S['pb_'+t]={p,q,y,got,min,date}
+const pbs=()=>Object.entries(S).filter(e=>e[1].kind==='pb').sort((a,b)=>a[0].localeCompare(b[0])).map(e=>e[1]);
+function cset(){const n=(S.cs||{}).n||0,i=Math.floor(n/10);
+  if(i<OY.length){const [p,q]=DB[n%10];return{y:OY[i],a:n%10+1,p,q:q||R5[p][i%3]}}
+  const m={};pbs().filter(x=>x.y).forEach(x=>m[x.p+x.q+x.y]=x);const w=Object.values(m).filter(x=>x.got<140&&x.date<=add(-30)).sort((a,b)=>a.got-b.got)[0];return w?{y:w.y,p:w.p,q:w.q,was:w.got}:null}
+const csDone=()=>(S.cs||{}).last===TD(),csDay=pt=>TD()>=CS0&&TD()<CS1&&!(pt&&/Class:|Pure.*Applied/.test(pt[1]));
+function k5(pt){const c=cset(),d=csDone(),on=csDay(pt)&&(c||d);$('k5').hidden=!on;if(!on)return;$('k5').classList.toggle('done',d);$('csGo').hidden=d;$('csGo').disabled=!ready;
+  $('csInfo').textContent=d?'අදට ඉවරයි':c.was!=null?'ආයෙත් කරන්න: '+c.y+' '+PN[c.p]+' '+c.q+' (කලින් '+c.was+'/150)':c.y+' පත්‍රයෙන් ප්‍රශ්න 3ක් · විනාඩි 35'}
+let pbp='P';
+function comb(pt){const c=cset(),on=csDay(pt)&&!csDone()&&c;$('csBox').hidden=!on;
+  if(on){$('csT').textContent='දවසේ Combined · '+c.y;{const P=PAPERS.Maths.find(x=>x[0]===''+c.y);$('csA').replaceChildren(...['පත්‍රය','Marking scheme'].map((n,i)=>{const e=el('a',n,'btn');e.href=PU(P[i+1]);e.target='_blank';e.rel='noopener';return e}))}$('csL').replaceChildren(...(c.was!=null?[]:[el('li','Part A: Pure '+c.a+' වෙනි ප්‍රශ්නය, Applied '+c.a+' වෙනි ප්‍රශ්නය (විනාඩි 12)')]).concat(el('li','Part B: '+PN[c.p]+' '+c.q+' වෙනි ප්‍රශ්නය, '+TPB[c.p][c.q]+' (විනාඩි 22)'+(c.was!=null?'. කලින් ගත්තේ '+c.was:''))))}
+  const R=pbs(),own=q=>{const v=R.filter(x=>x.p===pbp&&x.q===q).slice(-3);if(!v.length)return null;const g=v.reduce((a,x)=>a+x.got,0)/v.length,M=v.filter(x=>x.min),m=M.length?M.reduce((a,x)=>a+x.min,0)/M.length:null;return{g,m,v:g*(m?Math.min(1,22/m):1),n:v.length}};
+  const Q=[11,12,13,14,15,16,17].map(q=>({q,o:own(q),f:F18[pbp][q]})),D=Q.filter(x=>x.o),df=D.reduce((a,x)=>a+x.o.v-1.5*x.f[1],0)/(D.length+3);
+  Q.forEach(x=>x.v=(x.o?x.o.v:1.5*x.f[1]+df)+x.f[2]/1000);Q.sort((a,b)=>b.v-a.v);
+  $('pbWhy').textContent=D.length?'ඔයාගේ ලකුණු සහ වෙලාව අනුව. තවම නොකරපු ඒවාට 2018 දත්ත.':'තවම ඔයාගේ ලකුණු නැහැ. මේ පිළිවෙළ 2018 විභාගයේ දත්තවලින්.';
+  document.querySelectorAll('#pbseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pbp));
+  $('pbL').replaceChildren(...Q.map((x,i)=>{const d=el('div',null,'pbr'+(i<5?' in':'')),m=el('div');m.append(el('h3',TPB[pbp][x.q]),el('small','2018: පහසුතාව '+x.f[1]+'% · 114+ ගත්තේ '+x.f[2]+'%'));if(x.o)m.append(el('small','ඔයා: '+Math.round(x.o.g)+'/150'+(x.o.m?' · විනාඩි '+Math.round(x.o.m):''),'me'));d.append(el('b',x.q),m);return i===5?[el('p','අමතර 2','mut'),d]:[d]}).flat());
+  document.querySelectorAll('#csF button,#pbF button').forEach(b=>b.disabled=!ready)}
+$('pbQ').replaceChildren(...['P','A'].flatMap(p=>Object.keys(TPB[p]).map(q=>{const o=el('option',PN[p]+' '+q+' · '+TPB[p][q]);o.value=p+q;return o})));
+document.querySelectorAll('#pbseg button').forEach(b=>b.onclick=()=>{pbp=b.dataset.p;render()});
+const pbIn=(g,m,e,must)=>{const G=$(g).value,M=$(m).value;if(G===''&&!must){$(e).textContent='';return{}}if(G===''||+G<0||+G>150||(M!==''&&(+M<1||+M>300))){$(e).textContent='ලකුණු 0–150, විනාඩි 1–300 අතර දාන්න.';return null}$(e).textContent='';return{got:+G,...(M!==''?{min:+M}:{})}};
+const pbSave=(p,q,v,y)=>save('pb_'+Date.now(),{kind:'pb',p,q,...v,...(y?{y}:{}),date:TD()}),clr=(...a)=>a.forEach(i=>$(i).value='');
+$('csF').onsubmit=e=>{e.preventDefault();const c=cset(),v=pbIn('csG','csM','csE');if(!v||!c||csDone())return;if(v.got!=null){pbSave(c.p,c.q,v,c.y);pbp=c.p}save('cs',{kind:'cs',n:((S.cs||{}).n||0)+1,last:TD()});clr('csG','csM');render()};
+$('pbF').onsubmit=e=>{e.preventDefault();const v=pbIn('pbG','pbM','pbE',1);if(!v)return;const x=$('pbQ').value;pbSave(x[0],+x.slice(1),v);pbp=x[0];clr('pbG','pbM');render()};
+$('csGo').onclick=()=>{pane='pb';const c=cset();if(c)pbp=c.p;panes();render();show('papers')};
 // මතකය: කාඩ් 4 වර්ගයක්. S['cards_'+deck].c[id]=[box,next,first]
 const hid=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
 const DK={};Object.entries(MEM).forEach(([k,d])=>{const G=d.g.map(([g,L])=>L.map(([q,a,c,o])=>({k,g,q,a,c,id:hid(o||q)}))),o=[];for(let i=0;G.some(x=>i<x.length);i++)G.forEach(x=>x[i]&&o.push(x[i]));DK[k]={name:d.name,cards:o}});
@@ -358,9 +426,10 @@ $('mGo').onclick=()=>paper('paper_m'+key(new Date()).slice(0,7),31,6,'මාස�
 
 function pap(){$('pseg').replaceChildren(...Object.keys(PAPERS).map(k=>{const b=el('button',k);b.setAttribute('aria-pressed',k===pseg);b.onclick=()=>{pseg=k;pap()};return b}));
   const a=(h,x)=>{const e=el('a',x,'btn');e.href=h;e.target='_blank';e.rel='noopener';return e};
-  $('plist').replaceChildren(...PAPERS[pseg].map(([y,p,m])=>{const d=el('div',null,'li row');d.append(el('b',y),a('https://pastpapers.wiki/'+p,'පත්‍රය'),a('https://pastpapers.wiki/'+m,'Marking scheme'));return d}))}
+  $('plist').replaceChildren(...PAPERS[pseg].map(([y,p,m])=>{const d=el('div',null,'li row');d.append(el('b',y),a(PU(p),'පත්‍රය'),a(PU(m),'Marking scheme'));return d}))}
 pap();
-[['NIE: Combined Maths Practice Questions with Answers','English. ප්‍රශ්න සහ සම්පූර්ණ විසඳුම්','https://nie.lk/pdffiles/other/eALOM%20Combine%20Maths%20Pactical%20Question.pdf'],
+[['Combined Maths 2018 ඇගයීම් වාර්තාව','විභාග දෙපාර්තමේන්තුව: උත්තර, ලකුණු යන හැටි, ළමයින්ට වැරදුණු තැන්',EVR],
+['NIE: Combined Maths Practice Questions with Answers','English. ප්‍රශ්න සහ සම්පූර්ණ විසඳුම්','https://nie.lk/pdffiles/other/eALOM%20Combine%20Maths%20Pactical%20Question.pdf'],
 ['e-තක්සලාව: Combined Maths පාඩම්','අනුකලනය, සංකීර්ණ සංඛ්‍යා, SHM, සම්භාවිතාව','https://e-thaksalawa.moe.gov.lk/lcms/mod/url/view.php?id=32269'],
 ['e-තක්සලාව: A/L term test papers','English මාධ්‍ය පළාත් සහ පාසල් පත්‍ර','https://e-thaksalawa.moe.gov.lk/lcms/course/section.php?id=14721'],
 ['බස්නාහිර පළාත 2025: Physics 3වන වාරය','සිංහල, MCQ සහ රචනා','https://e-thaksalawa.moe.gov.lk/lcms/pluginfile.php/50431/mod_resource/content/1/sal_phy_tp_p123_wp_2025.pdf'],
@@ -468,7 +537,7 @@ if(!C||!C.use){local();const h=location.hash.match(/^#p=([\w-]+)$/);if(h){histor
     col=db.collection('data/users/'+id);
     col.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length&&!ready)return;const n={};s.docs.forEach(d=>n[d.id]=d.data());S=n;ready=true;clearTimeout(slow);$('status').textContent='Save වෙනවා ✓';if(live())render()},()=>{clearTimeout(slow);$('status').textContent='Load වුණේ නැහැ. Page එක ආයෙත් අරින්න.'});
   }catch(e){clearTimeout(slow);col=null;local()}})()}
-const F=['qName','mType','mGot','mMax','eText','eWhy'];
+const F=['qName','mType','mGot','mMax','eText','eWhy','csG','csM','pbQ','pbG','pbM'];
 if(C&&C.hot){C.hot.snapshot&&C.hot.snapshot(()=>({...Object.fromEntries(F.map(i=>[i,$(i).value]))}));C.hot.ready&&C.hot.ready(d=>{F.forEach(i=>{if(d&&d[i]!=null)$(i).value=d[i]});})}
 }
 </script>

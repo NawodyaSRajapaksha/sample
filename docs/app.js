@@ -9,7 +9,10 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.c)S=o;localStorage.set
 S.m??={};const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 
 // දත්ත: හැම විෂයකටම units = [{u, name, en, d:[{g, c:[කාඩ්]}]}] සහ prac = [{g, L:[{name, c}]}]
-const byGroup=(G,x)=>{const m=new Map();G.forEach(([g,L])=>{const u=/^U\d/.test(g)?'Units අනුව':g.split(':')[0];if(!m.has(u))m.set(u,{u:m.size+1,name:u,en:'',d:[]});m.get(u).d.push({g:g.includes(':')?g.split(':').slice(1).join(':').trim():g,c:L.map(([q,a,sw])=>({g,q,a,sw,id:x+hash(g+q)}))})});return [...m.values()]};
+const UN={c:['පරමාණුක ව්‍යුහය','ව්‍යුහය සහ බන්ධන','රසායනික ගණනය','පදාර්ථයේ වායු අවස්ථාව','ශක්ති විද්‍යාව','s, p සහ d ගොනු','කාබනික රසායනයේ මූලික සංකල්ප','හයිඩ්‍රොකාබන සහ ඇල්කිල් හේලයිඩ','ඔක්සිජන් අඩංගු කාබනික සංයෝග','නයිට්‍රජන් අඩංගු කාබනික සංයෝග','චාලක රසායනය','සමතුලිතතාව','විද්‍යුත් රසායනය','කර්මාන්ත රසායනය සහ පරිසර දූෂණය'],
+  p:['මිනුම්','යාන්ත්‍ර විද්‍යාව','දෝලන සහ තරංග','තාප භෞතිකය','ගුරුත්වාකර්ෂණ ක්ෂේත්‍රය','ස්ථිති විද්‍යුතය','චුම්බක ක්ෂේත්‍රය','ධාරා විද්‍යුතය','ඉලෙක්ට්‍රොනික විද්‍යාව','පදාර්ථයේ යාන්ත්‍රික ගුණ','පදාර්ථය සහ විකිරණය']};
+// "U6 s ගොනුව" වගේ කාණ්ඩ නමකින් ඒකකය හොයාගන්නවා
+const byGroup=(G,x)=>{const m=new Map();G.forEach(([t,L])=>{const [,n,g]=t.match(/^U(\d+) (.*)$/),u=+n;if(!m.has(u))m.set(u,{u,name:UN[x][u-1],en:'',d:[]});m.get(u).d.push({g,c:L.map(([q,a,sw,id])=>({g,q,a,sw,id:id||x+hash(t+q)}))})});return [...m.values()]};
 BIO.sort((a,b)=>a.u-b.u).forEach(u=>u.d=u.decks.map(([g,L])=>({g,c:L.map(([q,a])=>({g,q,a,id:u.u+hash(q)}))})));
 const NAME={b:'Biology',c:'Chemistry',p:'Physics'},UNITS={b:BIO,c:byGroup(CHEM,'c'),p:byGroup(PHYS,'p')},PR={};
 const HIDE=['c']; // Chemistry ප්‍රායෝගික දැනට පෙන්නන්නේ නැහැ; ආයෙත් පෙන්නන්න 'c' අයින් කරන්න

@@ -14,4 +14,5 @@ To bring the shop back on the same link:
 2. Delete `.github/workflows/deploy-site.yml`, so the A/L site does not deploy over it.
 3. Push to `main`.
 
-The second link, `yamamotoauto` (no dash), now forwards to the A/L site (`old-link/`).
+The A/L site now has its own link, `a-level-syllabus`. Both old links, `yamamoto-auto` and `yamamotoauto`, forward to it (`old-link/`).
+To keep the A/L site running as well, do not delete `deploy-site.yml`; only remove its `yamamoto-auto` step.

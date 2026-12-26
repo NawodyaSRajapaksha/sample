@@ -13,7 +13,7 @@ const UN={c:['පරමාණුක ව්‍යුහය','ව්‍යුහ�
   p:['මිනුම්','යාන්ත්‍ර විද්‍යාව','දෝලන සහ තරංග','තාප භෞතිකය','ගුරුත්වාකර්ෂණ ක්ෂේත්‍රය','ස්ථිති විද්‍යුතය','චුම්බක ක්ෂේත්‍රය','ධාරා විද්‍යුතය','ඉලෙක්ට්‍රොනික විද්‍යාව','පදාර්ථයේ යාන්ත්‍රික ගුණ','පදාර්ථය සහ විකිරණය']};
 // "U6 s ගොනුව" වගේ කාණ්ඩ නමකින් ඒකකය හොයාගන්නවා
 const byGroup=(G,x)=>{const m=new Map();G.forEach(([t,L])=>{const [,n,g]=t.match(/^U(\d+) (.*)$/),u=+n;if(!m.has(u))m.set(u,{u,name:UN[x][u-1],en:'',d:[]});m.get(u).d.push({g,c:L.map(([q,a,sw,id])=>({g,q,a,sw,id:id||x+hash(t+q)}))})});return [...m.values()]};
-BIO.sort((a,b)=>a.u-b.u).forEach(u=>u.d=u.decks.map(([g,L])=>({g,c:L.map(([q,a])=>({g,q,a,id:u.u+hash(q)}))})));
+BIO.sort((a,b)=>a.u-b.u).forEach(u=>u.d=u.decks.map(([g,L])=>({g,c:L.map(([q,a,id])=>({g,q,a,id:id||u.u+hash(q)}))})));
 const NAME={b:'Biology',c:'Chemistry',p:'Physics'},UNITS={b:BIO,c:byGroup(CHEM,'c'),p:byGroup(PHYS,'p')},PR={};
 const HIDE=['c']; // Chemistry ප්‍රායෝගික දැනට පෙන්නන්නේ නැහැ; ආයෙත් පෙන්නන්න 'c' අයින් කරන්න
 for(const k in PRAC)if(!HIDE.includes(k))PR[k]=PRAC[k].map(([g,L])=>({g,L:L.map(([name,c])=>({name,g,c:c.map(([q,a])=>({g:name,q,a,id:'r'+k+hash(name+q)}))}))}));

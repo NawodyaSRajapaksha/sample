@@ -190,7 +190,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 </style>
 <div id="mHome"><h2>මතක තියාගන්න ඒවා</h2><p class="mut">කාඩ් එක බලලා උත්තරේ හිතෙන් කියන්න, ඊට පස්සේ හරවන්න.</p>
 <button class="main" id="mBig"></button><p class="mut" id="mTom"></p><div id="mDecks"></div>
-<p class="row"><label for="mNew">දවසකට අලුත් කාඩ්</label><select id="mNew"><option>20</option><option>40</option><option>75</option><option>95</option></select></p>
+<p class="row"><label for="mNew">දවසකට අලුත් කාඩ්</label><select id="mNew"><option>20</option><option>40</option><option>75</option><option>95</option><option>125</option></select></p>
 <h2>බලාගෙන යන්න</h2><div id="mAll"></div></div>
 <div id="mSes" hidden><div id="sTop"><button id="sX" aria-label="වහන්න">✕</button><span class="bar"><i id="sBar"></i></span><b id="sN"></b></div>
 <button id="sCard"><span id="sG"></span><span id="sQ"></span><span id="sA" hidden></span><span id="sTap">හරවන්න ඔබන්න</span></button>
@@ -351,7 +351,7 @@ $('csGo').onclick=()=>{pane='pb';const c=cset();if(c)pbp=c.p;panes();render();sh
 // මතකය: කාඩ් 4 වර්ගයක්. S['cards_'+deck].c[id]=[box,next,first]
 const hid=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
 const DK={};Object.entries(MEM).forEach(([k,d])=>{const G=d.g.map(([g,L])=>L.map(([q,a,c,o])=>({k,g,q,a,c,id:hid(o||q)}))),o=[];for(let i=0;G.some(x=>i<x.length);i++)G.forEach(x=>x[i]&&o.push(x[i]));DK[k]={name:d.name,cards:o}});
-DK.pr={name:'Physics Practical',cards:PRAC.flatMap(u=>u[1]).filter(p=>p.no).flatMap(p=>[{k:'pr',g:'Practical '+p.no,q:p.name+': සූත්‍රය, ප්‍රස්තාරය, ප්‍රධාන ප්‍රවේශම?',a:p.f+'\n\nප්‍රවේශම: '+p.c,p,id:hid(p.name)}].concat(p.q.map(([q,a])=>({k:'pr',g:p.no+'. '+p.name,q,a,p,id:hid(p.name+q)}))))};
+DK.pr={name:'Physics Practical',cards:PRAC.flatMap(u=>u[1]).filter(p=>p.no||p.q.length).flatMap(p=>[{k:'pr',g:p.no?'Practical '+p.no:'Practical',q:p.name+': සූත්‍රය, ප්‍රස්තාරය, ප්‍රධාන ප්‍රවේශම?',a:p.f+'\n\nප්‍රවේශම: '+p.c,p,id:hid(p.name)}].concat(p.q.map(([q,a])=>({k:'pr',g:(p.no?p.no+'. ':'')+p.name,q,a,p,id:hid(p.name+q)}))))};
 // සාධන (pf): වෙනම deck එකක්. සඳුදා 5, බ්‍රහස්පතින්දා 5; මඟ හැරුණොත් ඒ සතියේම පස්සේ දවසක කරන්න පුළුවන්
 const KS=Object.keys(DK).filter(k=>k!=='pf'),PF0='2026-12-28',ALLN=KS.reduce((n,k)=>n+DK[k].cards.length,0),TD=()=>key(new Date()),rec=c=>((S['cards_'+c.k]||{}).c||{})[c.id],PRE=()=>TD()<PLAN[0][0],NEWN=()=>(S.cfg||{}).n||95;
 function dq(k){const t=TD(),L=DK[k].cards,due=L.filter(c=>rec(c)&&rec(c)[1]<=t),nt=L.filter(c=>rec(c)&&rec(c)[2]===t).length;return{due,nw:L.filter(c=>!rec(c)),nt}}

@@ -100,7 +100,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 </style>
 <div class="seg wrap" id="pg"><button data-g="plan">සැලැස්ම</button><button data-g="ess">ලකුණු</button><button data-g="pb">Part B</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="old">Past papers</button></div>
 <div data-pane="plan">
-<h2>පත්‍ර කාලසටහන</h2><p class="mut">විෂයක් ඉවර වුණාට පස්සේ විතරයි ඒකේ පත්‍රයක්. ජන. 9–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers. ජූලි 5 ඉඳන් විභාග වෙලාවටම.</p><p class="mut" id="psNote"></p><div id="psList"></div>
+<h2>පත්‍ර කාලසටහන</h2><p class="mut">ජනවාරි 14 වෙනකල් theory විතරයි, පත්‍ර නැහැ. ජන. 15–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers. ජූලි 5 ඉඳන් විභාග වෙලාවටම.</p><p class="mut" id="psNote"></p><div id="psList"></div>
 <h2>සතියේ පත්‍රය</h2><p class="mut">මේ සතියේ කළ පාඩම් වලින් ප්‍රශ්න 12ක්. පැය 1½.</p><p style="margin-top:8px"><button class="main" id="wGo">සතියේ පත්‍රය අරින්න</button></p>
 <h2>මාසේ පත්‍රය</h2><p class="mut">මාසේ කළ පාඩම් වලින් ප්‍රශ්න 24ක්. පැය 3.</p><p style="margin-top:8px"><button id="mGo">මාසේ පත්‍රය අරින්න</button></p>
 </div>
@@ -220,21 +220,27 @@ const WEAK=['Ph_5','Ph_6','Ph_7','Ph_8','Ch_13','P1_14','P1_15'];
 const rng=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>p+'_'+(a+i));
 const PLAN=[
 ['2026-12-25','සංකීර්ණ සංඛ්‍යා: මූලික',['P1_10']],
-['2026-12-26','සංකරණ, ද්විපද, ඊට පස්සේ Pure ඉතිරි ටික',['P1_11','P1_9','P1_4','P1_5','P1_6','P1_8','P1_12','P1_13']],
-['2026-12-27','Applied: ස්ථිතිකය, ගුරුත්ව කේන්ද්‍රය, ගතිකය',['P2_0','P2_1','P2_2','P2_3','P2_4','P2_11','P2_6','P2_7','P2_5','P2_8','P2_9','P2_10']],
-['2026-12-28','සරල රේඛා, මුල ඉඳන්',['P1_14','D_5']],
-['2026-12-29','වෘත්ත, මුල ඉඳන්',['P1_15','D_6']],
-['2026-12-30','Physics: ස්ථිති විද්‍යුතය',['Ph_5','D_0']],
-['2026-12-31','Physics: චුම්බක ක්ෂේත්‍ර',['Ph_6','D_1']],
-['2027-01-01','Physics: ධාරා විද්‍යුතය',['Ph_7','D_2']],
-['2027-01-02','Physics: ඉලෙක්ට්‍රොනික විද්‍යාව',['Ph_8','D_3']],
-['2027-01-03','Physics: මිනුම්, යාන්ත්‍ර, තරංග, තාපය',rng('Ph',0,3)],
-['2027-01-04','Physics: ඉතිරි ටික',['Ph_4','Ph_9','Ph_10']],
-['2027-01-05','Chemistry: කර්මාන්ත, පරිසර, පරමාණුව, බන්ධන',['Ch_13','D_4','Ch_0','Ch_1']],
-['2027-01-06','Chemistry: ගණනය, ශක්තිය, මූලද්‍රව්‍ය, කාබනික',rng('Ch',2,7)],
-['2027-01-07','Chemistry: ඉතිරි ටික',rng('Ch',8,12)]];
-// පත්‍ර: විෂයක් ඉවර වුණාට පස්සේ විතරයි (FIRSTP); ජන. 9-31 ගෙදර චක්‍රය; පෙබ. ඉඳන් class + ගෙදර (සති 2කට past අවුරුද්දක්); ජූලි 5 ඉඳන් විභාග වෙලාවට
-const FIRSTP={'2026-12-28':'Combined Applied 2019 (පැය 3)','2026-12-30':'Combined Pure 2019 (පැය 3)','2027-01-05':'Physics MCQ 2019 (පැය 2)','2027-01-08':'Chemistry MCQ 2019 (පැය 2)'};
+['2026-12-26','විවේකය. අද වැඩ හෙට ඉඳන්',[]],
+['2026-12-27','Pure: සංකරණ, සංයෝජන, ද්විපද',['P1_11','P1_9']],
+['2026-12-28','Pure: ත්‍රිකෝණමිතිය, ශ්‍රේණි, න්‍යාස',['P1_4','P1_8','P1_12']],
+['2026-12-29','Pure: සීමා, අවකලනය, ලඝුගණක',['P1_5','P1_6','P1_13']],
+['2026-12-30','Applied: දෛශික, බල, ඝර්ෂණය, රාමු සැකිලි',['P2_0','P2_1','P2_2','P2_3']],
+['2026-12-31','Applied: ගුරුත්ව කේන්ද්‍රය, නිව්ටන්, ශක්තිය',['P2_4','P2_11','P2_6','P2_7']],
+['2027-01-01','Applied: චලිතය, SHM, සම්භාවිතාව, සංඛ්‍යානය',['P2_5','P2_8','P2_9','P2_10']],
+['2027-01-02','සරල රේඛා, මුල ඉඳන්',['P1_14','D_5']],
+['2027-01-03','වෘත්ත, මුල ඉඳන්',['P1_15','D_6']],
+['2027-01-04','Physics: ස්ථිති විද්‍යුතය',['Ph_5','D_0']],
+['2027-01-05','Physics: චුම්බක ක්ෂේත්‍ර',['Ph_6','D_1']],
+['2027-01-06','Physics: ධාරා විද්‍යුතය',['Ph_7','D_2']],
+['2027-01-07','Physics: ඉලෙක්ට්‍රොනික විද්‍යාව',['Ph_8','D_3']],
+['2027-01-08','Physics: මිනුම්, යාන්ත්‍ර, තරංග',rng('Ph',0,2)],
+['2027-01-09','Physics: තාපය සහ ඉතිරි ටික',['Ph_3','Ph_4','Ph_9','Ph_10']],
+['2027-01-10','Chemistry: කර්මාන්ත, පරිසර',['Ch_13','D_4']],
+['2027-01-11','Chemistry: පරමාණුව, බන්ධන, ගණනය, වායු, ශක්තිය',rng('Ch',0,4)],
+['2027-01-12','Chemistry: s, p, d ගොනු, කාබනික මුල',rng('Ch',5,7)],
+['2027-01-13','Chemistry: කාබනික ඉතිරිය, චාලක, සමතුලිත, විද්‍යුත්',rng('Ch',8,12)],
+['2027-01-14','ඉතිරි වුණු ඒවා ඉවර කරන දවස',[]]];
+// පත්‍ර: ජන. 14 වෙනකල් theory විතරයි; ජන. 15-31 ගෙදර චක්‍රය; පෙබ. ඉඳන් class + ගෙදර (සති 2කට past අවුරුද්දක්); ජූලි 5 ඉඳන් විභාග වෙලාවට
 const PS=(()=>{const L=[],K6='Class: Combined + Chemistry',K0='Class: Physics paper',
   CY=[2024,2025,2026,2019,2020,2021,2022,2023,2024,2025,2026],SY=[2023,2024,2025,2026,2019,2020,2021,2022,2023,2024,2025];
   const J=n=>{const y=2020+Math.floor(n/7);return['Combined '+y+': Pure (පැය 3) + Applied (පැය 3)','Combined වැරදි + ඉතිරි වුණු Part B ප්‍රශ්න','Chemistry '+y+': MCQ + රචනා','Chemistry වැරදි හදනවා','Physics '+y+': MCQ + රචනා','Physics වැරදි, දුර්වල units','වැරදි පොත; හවස විවේකය'][n%7]};
@@ -242,8 +248,8 @@ const PS=(()=>{const L=[],K6='Class: Combined + Chemistry',K0='Class: Physics pa
   const Z=[K0,'Combined අලුත් පත්‍රයක්: Pure + Applied, විභාග වෙලාවටම','Combined වැරදි හදනවා','Physics අලුත් පත්‍රයක්: MCQ + රචනා, විභාග වෙලාවටම','Chemistry අලුත් පත්‍රයක්: MCQ + රචනා, විභාග වෙලාවටම','Physics, Chemistry වැරදි + වැරදි පොත',K6];
   let n=0,m=0;
   for(let d=new Date(2026,11,26);d<=new Date(2027,7,2);d.setDate(d.getDate()+1)){const k=key(d),w=d.getDay();
-    if(k<'2027-01-09'){if(FIRSTP[k])L.push([k,FIRSTP[k]])}
-    else if(k<'2027-02-01')L.push([k,J(n++)]);
+    if(k<'2027-01-15')continue;
+    if(k<'2027-02-01')L.push([k,J(n++)]);
     else if(k<'2027-07-05')L.push([k,W(Math.floor(m++/7),w)]);
     else L.push([k,k<'2027-07-26'?Z[w]:'අලුත් දේවල් නැහැ: කාඩ්, සූත්‍ර, වැරදි පොත. රෑට පැය 8ක් නින්ද'])}return L})();
 // ඉලක්කය: පත්‍ර වර්ග 6, කාල 4 (ලකුණු: රචනා 100න්, MCQ 50න්)
@@ -256,7 +262,7 @@ const PN={P:'Pure',A:'Applied'},ER='https://www.doenets.lk/images/resources/EVRE
 // Z ඇස්තමේන්තුව: වාර්තාවල ලකුණු බෙදීම් [මධ්‍යන්‍යය, SD]: Combined 2017, 2018; Physics 2017, 2020; Chemistry 2017, 2018
 const ZD=[[[43.2,23.9],[41.2,22.3]],[[42.4,15.9],[36.4,15.9]],[[44.1,17.5],[44.6,18.8]]],zr=v=>['min','max'].map(k=>(v.reduce((a,x,i)=>a+Math[k](...ZD[i].map(([m,s])=>(x-m)/s)),0)/3).toFixed(1)).join('–');
 // දවසේ ප්‍රශ්න: Combined පරණ පත්‍රයක් දවස් 10කට බෙදලා (Part A 2 + Part B 1), Pure/Applied සහ පාඩම් මාරුවෙන් මාරුවට
-const CS0='2027-01-09',CS1='2027-07-26',OY=[2018,2017,2016,2015,2014,2013,2012,2011],DB=[['P',15],['A',16],['P',14],['A',15],['P',11],['A',12],['P',17],['A',11],['P',0],['A',0]],R5={P:[13,12,16],A:[14,17,13]};
+const CS0='2027-01-15',CS1='2027-07-26',OY=[2018,2017,2016,2015,2014,2013,2012,2011],DB=[['P',15],['A',16],['P',14],['A',15],['P',11],['A',12],['P',17],['A',11],['P',0],['A',0]],R5={P:[13,12,16],A:[14,17,13]};
 // + MCQ 10: Physics, Chemistry මාරුවෙන් මාරුවට, 2018 ඉඳන් පහළට (Chemistry 2011 marking scheme එක හම්බවුණේ නැහැ)
 const MQ=(()=>{const L=(s,e)=>Array.from({length:(2019-e)*5},(_,i)=>[s,2018-Math.floor(i/5),i%5*10+1]),C=L('Chemistry',2012);return L('Physics',2011).flatMap((x,i)=>C[i]?[x,C[i]]:[x])})();
 const LEARN=[
@@ -288,9 +294,9 @@ function render(){
   $('hName').textContent=nxt?nxt.name:'පාඩම';
   $('hInfo').textContent=nxt?SUB[nxt.p]+' · ප්‍රශ්න '+nxt.q.length+(doneQ(nxt)?' · '+doneQ(nxt)+' ක් කළා':''):'පාඩම් වලින් ඕන එකක් තෝරන්න, නැත්නම් විවේක ගන්න.';
   $('k2').classList.toggle('done',ready&&!nxt);$('hGo').hidden=!nxt;$('hGo').textContent=nxt&&doneQ(nxt)?'දිගටම කරන්න':'පටන් ගන්න';$('hGo').onclick=()=>openTopic(nxt);
-  $('strip').replaceChildren(...PLAN.map(p=>{const ts=p[2].map(i=>BY[i]),d=ts.filter(isDone).length,b=el('button');b.append(el('b',String(+p[0].slice(8))),el('span',d===ts.length?'✓':d+'/'+ts.length));b.setAttribute('aria-pressed',p===day);b.setAttribute('aria-label',p[0]+' '+p[1]);b.onclick=()=>{selDay=p[0];render()};return b}));
+  $('strip').replaceChildren(...PLAN.map(p=>{const ts=p[2].map(i=>BY[i]),d=ts.filter(isDone).length,b=el('button');b.append(el('b',String(+p[0].slice(8))),el('span',!ts.length?'–':d===ts.length?'✓':d+'/'+ts.length));b.setAttribute('aria-pressed',p===day);b.setAttribute('aria-label',p[0]+' '+p[1]);b.onclick=()=>{selDay=p[0];render()};return b}));
   $('dTitle').textContent=(day[0]===now?'අද':(+day[0].slice(5,7)===12?'දෙසැම්බර් ':'ජනවාරි ')+ +day[0].slice(8))+' · '+day[1];
-  $('dNote').textContent='ප්‍රශ්න '+day[2].reduce((s,i)=>s+BY[i].q.length,0)+'. දන්න ඒවා ඉක්මනින් ✓ කරලා යන්න, වෙලාව බැරි ඒවාට.';
+  $('dNote').textContent=!day[2].length?(day[0]>'2027'?'ඉවර නොවුණු පාඩම් පල්ලෙහා තියෙනවා.':'පාඩම් නැහැ. පුළුවන් නම් කාඩ් ටික විතරක් කරන්න.'):'ප්‍රශ්න '+day[2].reduce((s,i)=>s+BY[i].q.length,0)+'. දන්න ඒවා ඉක්මනින් ✓ කරලා යන්න, වෙලාව බැරි ඒවාට.';
   fill('dList',day[2].map(i=>BY[i]));
   $('lateBox').hidden=!late.length;fill('late',late);$('dueBox').hidden=!due.length;fill('due',due);
   const w=weak();$('weakBox').hidden=!w.length;$('weakN').textContent='✗ සහ ~ දාපු ප්‍රශ්න '+w.length;

@@ -58,12 +58,17 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 <div class="task" id="k3"><span class="ck" aria-hidden="true"></span><h2>පත්‍රය</h2><p id="pName"></p><button id="pGo">ඉවරයි</button></div>
 <div id="pL" class="row" style="margin:-4px 0 12px 16px" hidden></div>
 <div class="task" id="k7" hidden><span class="ck" aria-hidden="true"></span><h2>වැරදි</h2><p id="erInfo"></p><button id="erGo">ඉවරයි</button></div>
+<details id="msBox" hidden><summary id="msT"></summary><div id="msL"></div></details>
+<style>.dy{padding:14px 0;border-bottom:1px solid var(--line)}.dy ul{list-style:none;padding:0;margin:4px 0 0}.dy li{margin:6px 0;line-height:1.5}.dy li b{white-space:nowrap}.dy.now{background:var(--soft);border-radius:14px;padding:12px 14px;border:0}#nxBox>h2{margin:28px 0 0}</style>
+<div id="nxBox"><h2>ඉස්සරහ දවස්</h2><div id="psList"></div>
+<details id="janBox" hidden><summary>ජනවාරි 15 ඉඳන් timetable එක</summary><div id="janL"></div></details>
+<details id="wkBox"><summary>සතියෙන් සතිය: මොන අවුරුද්දද</summary><div id="wkL"></div></details></div>
 <details id="mvBox" hidden><summary>වෙන phone එකකට progress ගෙනියන්න</summary>
 <p class="mut">Progress save වෙන්නේ මේ browser එකේ. පරණ එකෙන් code එක copy කරලා, අලුත් එකේ පහළ කොටුවට දාන්න.</p>
 <p><button id="mvC">Progress code එක copy කරන්න</button></p>
 <textarea id="mvT" rows="3" style="width:100%;margin-top:8px" aria-label="Progress code"></textarea>
 <p><button id="mvP">මේ code එකේ progress දාන්න</button></p><p class="mut" id="mvM" aria-live="polite"></p></details>
-<details id="more"><summary>දවසින් දවස සැලැස්ම</summary><div id="strip" aria-label="දින සැලැස්ම"></div>
+<details id="more"><summary>පාඩම් දවස් අනුව</summary><div id="strip" aria-label="දින සැලැස්ම"></div>
 <h2 id="dTitle"></h2><p class="mut" id="dNote"></p><div id="dList"></div></details>
 <details id="lateBox" hidden><summary>කලින් දවස්වල ඉතිරි වුණ පාඩම්</summary><div id="late"></div></details>
 <details id="dueBox" hidden><summary>ආයෙත් මතක් කරන්න ඕන පාඩම්</summary><div id="due"></div></details>
@@ -103,12 +108,9 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 .wrap{flex-wrap:wrap;overflow:visible}
 #clock{font-size:54px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.li{border-bottom:1px solid var(--line);padding:10px 0}form p{margin:10px 0}label{display:block;font-size:14px;color:var(--mut)}textarea{width:100%}input[type=number]{width:100px}
 </style>
-<div class="seg wrap" id="pg"><button data-g="plan">Timetable</button><button data-g="ess">ලකුණු</button><button data-g="pb">Part B</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="old">Past papers</button></div>
+<div class="seg wrap" id="pg"><button data-g="old">Past papers</button><button data-g="ess">ලකුණු</button><button data-g="pb">Part B</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="plan">පුහුණු</button></div>
 <div data-pane="plan">
-<style>.dy{padding:14px 0;border-bottom:1px solid var(--line)}.dy ul{list-style:none;padding:0;margin:4px 0 0}.dy li{margin:6px 0;line-height:1.5}.dy li b{white-space:nowrap}.dy.now{background:var(--soft);border-radius:14px;padding:12px 14px;border:0}</style>
-<h2>සතියේ timetable</h2><p class="mut" id="wkN"></p><div id="psList"></div><p class="mut" id="psNote"></p>
-<details id="msBox" hidden><summary id="msT"></summary><div id="msL"></div></details>
-<details id="wkBox"><summary>සතියෙන් සතිය: මොන අවුරුද්දද</summary><div id="wkL"></div></details>
+
 <h2>සතියේ පත්‍රය</h2><p class="mut">මේ සතියේ කළ පාඩම් වලින් ප්‍රශ්න 12ක්. පැය 1½.</p><p style="margin-top:8px"><button class="main" id="wGo">සතියේ පත්‍රය අරින්න</button></p>
 <h2>මාසේ පත්‍රය</h2><p class="mut">මාසේ කළ පාඩම් වලින් ප්‍රශ්න 24ක්. පැය 3.</p><p style="margin-top:8px"><button id="mGo">මාසේ පත්‍රය අරින්න</button></p>
 </div>
@@ -326,11 +328,11 @@ function render(){
   if(W6){const O=(cl&&new Date().getDay()===0?['k3','pL','k5','mqBox','k6','nrBox','k7','k1','k4']:['k5','mqBox','k6','nrBox','k3','pL','k7','k1','k4']).map(i=>$(i));if(O.some((e,i)=>i&&O[i-1].nextElementSibling!==e))$('k2').before(...O);H2('k1','රෑ '+(SAT()?'8.30–9.00':'8.30–9.15'),'කාඩ්')}
   const left_=['k1','k4','k5','k6','k7','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!(['k4','k5','k6','k7'].includes(k)&&$(k).hidden)&&!(k==='k2'&&TD()>=NR0)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න. ඉලක්කය: තුනටම 95.':'හොඳයි. දැන් විවේක ගන්න.';
   ['k1','k2','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(TD()>=NR0)$('k2').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
-  const psDone=k=>!!S['ps_'+k]?.done,PP=p=>!/^(Class|අන්තිම)/.test(p[1]),missed=PS.filter(p=>p[0]<now&&PP(p)&&!psDone(p[0])),wrote=PS.filter(p=>PP(p)&&psDone(p[0])).length;
-  {const s=wkS(new Date()),F=NR0>now?NR0:now,D7=[];for(const d=new Date(F+'T00:00');D7.length<7&&key(d)<'2027-08-03';d.setDate(d.getDate()+1))D7.push(key(d));
-    $('wkN').textContent=now<NR0?'ජනවාරි 15 ඉඳන්.':s<0||now>'2027-07-25'?'':'මේ සතිය: '+(s%2?'Physics past paper, Chemistry '+CT:'Chemistry past paper, Physics '+NT)+'.';
-    $('psList').replaceChildren(...D7.map(k=>{const d=el('div',null,'dy'+(k===now?' now':'')),u=el('ul');u.append(...dayL(k).map(([a,b])=>{const l=el('li');if(a)l.append(el('b',a),' ');l.append(b);return l}));d.append(el('h3',(k===now?'අද · ':'')+WD[new Date(k+'T00:00').getDay()]+(k===now?'':' · '+dMN(k))),u);return d}));
-    $('psNote').textContent=wrote?'ලියපු පේපර් '+wrote:'';
+  const psDone=k=>!!S['ps_'+k]?.done,PP=p=>!/^(Class|අන්තිම)/.test(p[1]),missed=PS.filter(p=>p[0]<now&&PP(p)&&!psDone(p[0]));
+  {const s=wkS(new Date()),D7=[],dy=(k,h)=>{const d=el('div',null,'dy'),u=el('ul');u.append(...dayL(k).map(([a,b])=>{const l=el('li');if(a)l.append(el('b',a),' ');l.append(b);return l}));d.append(el('h3',h||WD[new Date(k+'T00:00').getDay()]+' · '+dMN(k)),u);return d},nx=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return key(d)};
+    for(let i=1;i<8;i++)if(nx(now,i)<'2027-08-03')D7.push(nx(now,i));
+    $('nxBox').hidden=!D7.length;$('psList').replaceChildren(...D7.map((k,i)=>dy(k,i?'':'හෙට · '+WD[new Date(k+'T00:00').getDay()])));
+    $('janBox').hidden=now>=NR0;$('janL').replaceChildren(...(now<NR0?[0,1,2,3,4,5,6]:[]).map(i=>dy(nx(NR0,i))));
     $('msBox').hidden=!missed.length;$('msT').textContent='ලියන්න බැරි වුණ පේපර් '+missed.length;
     $('msL').replaceChildren(...missed.map(p=>{const d=el('div',null,'li'),b=el('button','ඉවරයි'),q=el('div',null,'row');b.disabled=!ready;b.onclick=()=>{save('ps_'+p[0],{kind:'ps',done:true});render()};q.style.marginTop='8px';q.append(...p[3].flatMap(a=>LK(...a)),b);d.append(el('div',dMN(p[0])+' · '+p[1]),q);return d}));
     const at=(d,n)=>{const e=new Date(d);e.setDate(e.getDate()+n);return(PS.find(p=>p[0]===key(e))||[])[1]||''},W=[[NR0,'Pure, Applied: '+cbP(0)[0]]];
@@ -343,11 +345,12 @@ function render(){
   $('errList').replaceChildren(...er.filter(e=>!e[1].fixed).sort((a,b)=>a[1].due.localeCompare(b[1].due)).map(([id,v])=>{const d=el('div',null,'li');d.append(el('div',v.text),el('div',v.why+' · ආයෙත්: '+v.due,v.due<=now?'no':'mut'));const b=el('button','හරි ගියා');b.onclick=()=>{save(id,{...v,fixed:true});render()};d.append(b);return d}));
   document.querySelectorAll('#hGo,#wGo,#mGo,#weakGo,.t,form button').forEach(b=>b.disabled=!ready)}
 // ඉලක්කය
-const dMN=k=>['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු'][+k.slice(5,7)-1]+' '+ +k.slice(8);
+const dMN=k=>k<'2027'?'දෙසැම්බර් '+ +k.slice(8):['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු'][+k.slice(5,7)-1]+' '+ +k.slice(8);
 // එක දවසක සම්පූර්ණ ලැයිස්තුව: [වෙලාව, වැඩේ]
 const dayL=k=>{const w=new Date(k+'T00:00').getDay(),p=PS.find(p=>p[0]===k),end=k>'2027-07-25',cls=k>=CS1&&!end,n=mqOn(k),x=mqAt(Math.max(n,0)),
   M=n<0?[]:[[w===0&&cls?'4.00–6.30':'8.30–11.00',x.s+' MCQ: '+x.y+' past paper']],N=end?[['','Notes: පැය 4']]:w===6?[]:[[w?'11.15–12.45':cls?'7.00–8.00':'11.15–12.15','Notes']],
   P=!p?[]:p[2].includes(', ')?p[2].split(', ').map((a,i)=>[a,['Pure','Applied'][i]+p[1].slice(8).replace(' (Pure, Applied)','')]):[[p[2],p[1]]],E=p&&p[4]?[[p[4],p[4]==='5.30–7.00'?'සතියේ වැරදි':'ලකුණු දාලා වැරදි හදන්න']]:[],C=[['8.30–'+(w===6&&cls?'9.00':'9.15'),'Cards']];
+  if(k<NR0)return[...PLAN.filter(q=>q[0]===k).map(q=>['',q[1].replace('Combined 2020 Applied පත්‍රය + ','')]),...P,...E];
   return w===0&&cls?[...P,...M,...N,...C]:[...M,...N,...P,...E,...C]};
 function goal(){const now=TD(),g=GOAL.find(x=>x[0]>=now)||GOAL[3],av=(ty,m)=>{const v=Object.entries(S).filter(e=>e[1].kind==='mark'&&e[1].type===ty).sort((a,b)=>a[0].localeCompare(b[0])).slice(-3).map(e=>m*e[1].got/e[1].max);return v.length?v.reduce((a,b)=>a+b)/v.length:null},f=x=>String(Math.round(x*10)/10);
   const A=GN.map(([ty,,m])=>av(ty,m));$('gW').textContent=g[1]+' ගන්න ඕන ලකුණු. "ඔයා" කියන්නේ අන්තිම පත්‍ර 3 සාමාන්‍යය.';
@@ -377,6 +380,7 @@ function nrR(){const n=nrNow(),on=n.L.length>0&&nq(TD())>0,left=n.L.filter(x=>!n
   $('k6').hidden=!on;if(!on){$('nrBox').hidden=true;$('nrGo').setAttribute('aria-expanded','false');$('nrGo').textContent='බලන්න';return}
   H2('k6',TD()>'2027-07-25'?'':w?'11.15–12.45':TD()<CS1?'11.15–12.15':'7.00–8.00','නෝට්');$('k6').classList.toggle('done',ready&&!left.length);$('nrInfo').textContent=(left.length?'යුනිට් '+left.length+' · '+(m<60?'විනාඩි '+m:'පැය '+String(Math.round(m/30)/2).replace('.5','½').replace(/^0½/,'½')):'අදට ඉවරයි')+' · වටය '+(Math.floor(n.i/NU)+1)+': '+(n.i%NU+n.u.length)+'/'+NU;
   $('nrL').replaceChildren(...n.L.map(x=>{const t=BY[x.id],k=n.u.includes(x.id),b=el('button',null,'t'),a=el('span');a.append(el('b',t.name),el('small',SUB[t.p]+' · විනාඩි '+x.m));b.append(a,el('span',k?'✓':'○',k?'ok':'mut'));b.setAttribute('aria-pressed',k);b.disabled=!ready;b.onclick=()=>{save('nr',{kind:'nr',i:n.i,u:k?n.u.filter(z=>z!==x.id):n.u.concat(x.id),L:n.L.map(z=>z.id),date:TD(),last:TD()});render()};return b}))}
+$('more').ontoggle=()=>{const b=$('strip').querySelector('[aria-pressed=true]');if(b)$('strip').scrollLeft=b.offsetLeft-$('strip').offsetLeft-70};
 $('nrGo').onclick=()=>{const h=$('nrBox').hidden;$('nrBox').hidden=!h;$('nrGo').setAttribute('aria-expanded',h);$('nrGo').textContent=h?'වහන්න':'බලන්න'};
 function k5(){const n=mqN(),d=(S.mq||{}).last===TD(),w=new Date().getDay(),on=TD()>=NR0&&TD()<'2027-08-03'&&w!==6&&(d||n<MQT),x=mqAt(n),late=mqDue()-n;$('k5').hidden=!on;if(!on){$('mqBox').hidden=true;return}
   H2('k5',w===0&&TD()>=CS1&&TD()<'2027-07-26'?'4.00–6.30':'8.30–11.00',(d?'':x.s+' ')+'MCQ');$('k5').classList.toggle('done',d);
@@ -444,7 +448,7 @@ $('mBig').onclick=()=>{const a=mix();start(a.length?a:more(KS))};$('mGoTo').oncl
 $('sMore').onclick=()=>start(more(ses.ks),ses.ks);$('mNew').onchange=()=>{save('cfg',{kind:'cfg',n:+$('mNew').value});render()};
 $('sCard').onclick=()=>{if(!ses||!ses.q.length)return endS();if($('sA').hidden)drawS(true)};$('sX').onclick=endS;$('sYes').onclick=()=>rate(true);$('sNo').onclick=()=>rate(false);$('sNote').onclick=()=>openNote(ses.q[0].p,'mSes');
 $('sTip').onclick=async()=>{const c=ses.q[0];$('sOut').textContent='හිතනවා…';try{const r=await sample('A Sri Lankan A/L student must memorise this fact. Give one short memory aid in simple Sinhala: a vivid link, a pattern, or the reason behind it. At most 3 short lines, plain text, no LaTeX. Do not change the fact.\nQ: '+c.q+'\nA: '+c.a);if(ses&&ses.q[0]===c)$('sOut').textContent=r.text}catch(e){if(ses&&ses.q[0]===c)$('sOut').textContent='දැන් ගන්න බැරි වුණා.'}};
-let pane='plan';
+let pane='old';
 function panes(){document.querySelectorAll('[data-pane]').forEach(d=>d.hidden=d.dataset.pane!==pane);document.querySelectorAll('#pg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===pane))}
 document.querySelectorAll('#pg button').forEach(b=>b.onclick=()=>{pane=b.dataset.g;panes()});panes();$('pGo').onclick=()=>{const k='ps_'+TD();save(k,{kind:'ps',done:!S[k]?.done});render()};$('erGo').onclick=()=>{const k='er_'+TD();save(k,{kind:'er',done:!S[k]?.done});render()};
 const weak=()=>TOPICS.flatMap(t=>t.q.filter(q=>doc(t.id).qr[q]<2));

@@ -51,6 +51,8 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 <div class="task" id="k1"><span class="ck" aria-hidden="true"></span><h2>මතකය</h2><p id="mToday"></p><button class="main" id="mGoTo">පටන් ගන්න</button></div>
 <div class="task" id="k4" hidden><span class="ck" aria-hidden="true"></span><h2>සාධන</h2><p id="pfInfo"></p><button class="main" id="pfGo">පටන් ගන්න</button></div>
 <div class="task" id="k5" hidden><span class="ck" aria-hidden="true"></span><h2>දවසේ ප්‍රශ්න</h2><p id="csInfo"></p><button class="main" id="csGo">බලන්න</button></div>
+<div class="task" id="k6" hidden><span class="ck" aria-hidden="true"></span><h2>නෝට් කියවීම</h2><p id="nrInfo"></p><button class="main" id="nrGo" aria-expanded="false" aria-controls="nrBox">බලන්න</button></div>
+<div id="nrBox" hidden><p class="mut">නෝට් එක කියවන්න. ඊට පස්සේ වහලා, මතක දේ විනාඩි 10ක් ලියන්න. ඉවර වුණු එක ඔබන්න.</p><div id="nrL"></div></div>
 <div class="task" id="k2"><span class="ck" aria-hidden="true"></span><h2 id="hName">පාඩම</h2><p id="hInfo"></p><button class="main go" id="hGo">පටන් ගන්න</button></div>
 <div class="task" id="k3"><span class="ck" aria-hidden="true"></span><h2>පත්‍රය</h2><p id="pName"></p><button id="pGo">බලන්න</button></div>
 <details id="mvBox" hidden><summary>වෙන phone එකකට progress ගෙනියන්න</summary>
@@ -100,7 +102,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 </style>
 <div class="seg wrap" id="pg"><button data-g="plan">සැලැස්ම</button><button data-g="ess">ලකුණු</button><button data-g="pb">Part B</button><button data-g="mcq">MCQ</button><button data-g="err">වැරදි පොත</button><button data-g="old">Past papers</button></div>
 <div data-pane="plan">
-<h2>පත්‍ර කාලසටහන</h2><p class="mut">ජනවාරි 14 වෙනකල් theory විතරයි, පත්‍ර නැහැ. ජන. 15–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers. ජූලි 5 ඉඳන් විභාග වෙලාවටම.</p><p class="mut" id="psNote"></p><div id="psList"></div>
+<h2>පත්‍ර කාලසටහන</h2><p class="mut">ජනවාරි 14 වෙනකල් theory විතරයි, පත්‍ර නැහැ. ජන. 15–31 ගෙදර: paper දවසක්, ඊළඟ දවසේ වැරදි. පෙබ. ඉඳන් සෙනසුරාදා Combined + Chemistry class, ඉරිදා Physics class, සතියේ දවස්වල ගෙදර papers. ජූලි 5 ඉඳන් විභාග වෙලාවටම. ජන. 15 ඉඳන් සති 2ට සැරයක් මුළු syllabus එකේම නෝට් කියවනවා.</p><p class="mut" id="psNote"></p><div id="psList"></div>
 <h2>සතියේ පත්‍රය</h2><p class="mut">මේ සතියේ කළ පාඩම් වලින් ප්‍රශ්න 12ක්. පැය 1½.</p><p style="margin-top:8px"><button class="main" id="wGo">සතියේ පත්‍රය අරින්න</button></p>
 <h2>මාසේ පත්‍රය</h2><p class="mut">මාසේ කළ පාඩම් වලින් ප්‍රශ්න 24ක්. පැය 3.</p><p style="margin-top:8px"><button id="mGo">මාසේ පත්‍රය අරින්න</button></p>
 </div>
@@ -308,9 +310,9 @@ function render(){
   mem();
   const pt=PS.find(p=>p[0]===now),pn=PS.find(p=>p[0]>now),pd=pt&&S['ps_'+now]&&S['ps_'+now].done;
   $('pName').textContent=pt?pt[1]:pn?'අද නැහැ. ඊළඟ එක '+pn[0].slice(5).replace('-','/')+': '+pn[1]:'';$('k3').classList.toggle('done',!!pd||!pt);
-  k5(pt);
-  const left_=['k1','k4','k5','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!((k==='k4'||k==='k5')&&$(k).hidden)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න. ඉලක්කය: තුනටම 95.':'හොඳයි. දැන් විවේක ගන්න.';
-  ['k1','k2','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
+  k5(pt);nrR(pt);
+  const left_=['k1','k4','k5','k6','k2','k3'].filter(k=>!$(k).classList.contains('done')&&!(['k4','k5','k6'].includes(k)&&$(k).hidden)&&!(k==='k2'&&TD()>=NR0)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'උඩ ඉඳන් එකින් එක කරන්න. ඉලක්කය: තුනටම 95.':'හොඳයි. දැන් විවේක ගන්න.';
+  ['k1','k2','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(TD()>=NR0)$('k2').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
   const psDone=k=>!!S['ps_'+k]?.done,missed=PS.filter(p=>p[0]<now&&!psDone(p[0])).length;
   $('psNote').textContent='කළ පත්‍ර '+PS.filter(p=>psDone(p[0])).length+(missed?' · මඟ හැරුණු '+missed:'');
   $('psList').replaceChildren(...PS.filter(p=>p[0]>=now).slice(0,7).map(([k,t])=>{const d=el('div',null,'li'),done=psDone(k),b=el('button',done?'✓ කළා':'කළා කියලා දාන්න');d.append(el('div',(k===now?'අද':k)+' · '+t),b);b.setAttribute('aria-pressed',done);b.disabled=!ready;b.onclick=()=>{save('ps_'+k,{kind:'ps',done:!done});render()};return d}));
@@ -333,6 +335,16 @@ function cset(){const n=(S.cs||{}).n||0,i=Math.floor(n/10);
   if(i<OY.length){const [p,q]=DB[n%10];return{y:OY[i],a:n%10+1,p,q:q||R5[p][i%3],m:MQ[n]}}
   const m={};pbs().filter(x=>x.y).forEach(x=>m[x.p+x.q+x.y]=x);const w=Object.values(m).filter(x=>x.got<140&&x.date<=add(-30)).sort((a,b)=>a.got-b.got)[0];return w?{y:w.y,p:w.p,q:w.q,was:w.got}:null}
 const csDone=()=>(S.cs||{}).last===TD(),csDay=pt=>TD()>=CS0&&TD()<CS1&&!(pt&&/Class:|Pure.*Applied/.test(pt[1]));
+const NR0='2027-01-15',NR1='2027-07-05',NM={P1:[25,15,30,20,40,20,40,40,20,20,40,25,20,20,25,35],P2:[20,30,15,25,40,40,30,35,45,25,25],Ph:[30,60,60,45,20,45,40,45,50,45,40],Ch:[35,40,20,25,30,60,25,45,45,25,35,50,35,60]};
+const NRS=(()=>{const A=Object.entries(NM).flatMap(([p,m])=>{const T=m.reduce((a,b)=>a+b);let c=0;return m.map((x,i)=>{c+=x;return{id:p+'_'+i,m:x,at:(c-x/2)/T}})}).sort((a,b)=>a.at-b.at),T=A.reduce((s,x)=>s+x.m,0),o=Array.from({length:12},()=>[]);let c=0;A.forEach(x=>{c+=x.m;o[Math.min(11,Math.floor(12*(c-x.m/2)/T))].push(x)});return o})();
+// S.nr={d: ඉවර කට්ටල, u: ඔබපු යුනිට්, date, q}. දවස මාරු වුණාම, ඔක්කොම ඔබලා තිබ්බොත් විතරයි ඊළඟ කට්ටලයට යන්නේ
+const nrSet=(d,q)=>Array.from({length:q},(_,i)=>NRS[(d+i)%12]).flat();
+function nrNow(){const s=S.nr||{d:0,u:[]},q=TD()<NR1?1:2;let{d,u}=s;if(s.date&&s.date<TD()&&nrSet(d,s.q).every(x=>u.includes(x.id))){d+=s.q;u=[]}const Q=s.date===TD()?s.q:q;return{d,u,q:Q,L:nrSet(d,Q)}}
+function nrR(pt){const on=TD()>=NR0&&TD()<'2027-08-03'&&!(pt&&/Pure.*Applied/.test(pt[1])&&!/Class:/.test(pt[1])),n=nrNow(),left=n.L.filter(x=>!n.u.includes(x.id)),m=Math.round(left.reduce((a,x)=>a+x.m,0)*(n.q>1?.5:1)/5)*5;
+  $('k6').hidden=!on;if(!on){$('nrBox').hidden=true;$('nrGo').setAttribute('aria-expanded','false');return}
+  $('k6').classList.toggle('done',ready&&!left.length);$('nrInfo').textContent=(left.length?'යුනිට් '+left.length+' · විනාඩි '+m+' විතර':'අදට ඉවරයි')+' · වටය '+(Math.floor(n.d/12)+1)+', කොටස '+(n.d%12+1)+'/12';
+  $('nrL').replaceChildren(...n.L.map(x=>{const t=BY[x.id],k=n.u.includes(x.id),b=el('button',null,'t'),a=el('span');a.append(el('b',t.name),el('small',SUB[t.p]+' · විනාඩි '+Math.round(x.m*(n.q>1?.5:1)/5)*5));b.append(a,el('span',k?'✓':'○',k?'ok':'mut'));b.setAttribute('aria-pressed',k);b.disabled=!ready;b.onclick=()=>{save('nr',{kind:'nr',d:n.d,u:k?n.u.filter(i=>i!==x.id):n.u.concat(x.id),date:TD(),last:TD(),q:n.q});render()};return b}))}
+$('nrGo').onclick=()=>{const h=$('nrBox').hidden;$('nrBox').hidden=!h;$('nrGo').setAttribute('aria-expanded',h);$('nrGo').textContent=h?'වහන්න':'බලන්න'};
 function k5(pt){const c=cset(),d=csDone(),on=csDay(pt)&&(c||d);$('k5').hidden=!on;if(!on)return;$('k5').classList.toggle('done',d);$('csGo').hidden=d;$('csGo').disabled=!ready;
   $('csInfo').textContent=d?'අදට ඉවරයි':c.was!=null?'ආයෙත් කරන්න: '+c.y+' '+PN[c.p]+' '+c.q+' (කලින් '+c.was+'/150)':'Combined ප්‍රශ්න 3'+(c.m?' + '+c.m[0]+' MCQ 10 · විනාඩි 55':' · විනාඩි 35')}
 let pbp='P';
@@ -359,7 +371,7 @@ const hid=t=>{let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return h
 const DK={};Object.entries(MEM).forEach(([k,d])=>{const G=d.g.map(([g,L])=>L.map(([q,a,c,o])=>({k,g,q,a,c,id:hid(o||q)}))),o=[];for(let i=0;G.some(x=>i<x.length);i++)G.forEach(x=>x[i]&&o.push(x[i]));DK[k]={name:d.name,cards:o}});
 DK.pr={name:'Physics Practical',cards:PRAC.flatMap(u=>u[1]).filter(p=>p.no||p.q.length).flatMap(p=>[{k:'pr',g:p.no?'Practical '+p.no:'Practical',q:p.name+': සූත්‍රය, ප්‍රස්තාරය, ප්‍රධාන ප්‍රවේශම?',a:p.f+'\n\nප්‍රවේශම: '+p.c,p,id:hid(p.name)}].concat(p.q.map(([q,a])=>({k:'pr',g:(p.no?p.no+'. ':'')+p.name,q,a,p,id:hid(p.name+q)}))))};
 // සාධන (pf): වෙනම deck එකක්. සඳුදා 5, බ්‍රහස්පතින්දා 5; මඟ හැරුණොත් ඒ සතියේම පස්සේ දවසක කරන්න පුළුවන්
-const KS=Object.keys(DK).filter(k=>k!=='pf'),PF0='2026-12-28',ALLN=KS.reduce((n,k)=>n+DK[k].cards.length,0),TD=()=>key(new Date()),rec=c=>((S['cards_'+c.k]||{}).c||{})[c.id],PRE=()=>TD()<PLAN[0][0],NEWN=()=>(S.cfg||{}).n||95;
+const KS=Object.keys(DK).filter(k=>k!=='pf'),PF0='2026-12-28',ALLN=KS.reduce((n,k)=>n+DK[k].cards.length,0),TD=()=>key(new Date()),rec=c=>((S['cards_'+c.k]||{}).c||{})[c.id],PRE=()=>TD()<PLAN[0][0],NEWN=()=>(S.cfg||{}).n||40;
 function dq(k){const t=TD(),L=DK[k].cards,due=L.filter(c=>rec(c)&&rec(c)[1]<=t),nt=L.filter(c=>rec(c)&&rec(c)[2]===t).length;return{due,nw:L.filter(c=>!rec(c)),nt}}
 const wk=()=>(new Date().getDay()+6)%7,pfQ=()=>TD()<PF0?0:Math.max(0,(wk()<3?5:10)-DK.pf.cards.filter(c=>rec(c)&&rec(c)[2]>=add(-wk())).length);
 const pfNext=()=>{const d=TD()<PF0?new Date(2026,11,28):new Date();if(TD()>=PF0)do d.setDate(d.getDate()+1);while(![1,4].includes(d.getDay()));return key(d).slice(5).replace('-','/')};

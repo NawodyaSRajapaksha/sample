@@ -41,8 +41,8 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 .bar{display:block;height:6px;border-radius:3px;background:var(--soft);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 </style>
 <section id="today">
-<style>.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--soft);border-radius:18px;padding:16px;margin:12px 0}.task .ck{grid-column:1;grid-row:1/3;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--link);background:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent}.task.done .ck{background:var(--ok);border-color:var(--ok)}.task.done .ck::after{content:'✓'}.task.done h2{text-decoration:line-through;color:var(--mut)}.task .row{grid-column:2/4;margin-top:6px}.task h2{margin:0;font-size:18px}.task p{grid-column:2;color:var(--mut);font-size:15px;line-height:1.45}.task button{grid-column:3;grid-row:1/3;padding-inline:16px}
-#more{margin-top:20px}#more>summary{font-size:17px}#strip{margin-top:12px;padding:2px 2px 6px}#strip i{display:block;font-style:normal;font-size:13px;opacity:.8}#strip span{display:block;min-height:1.3em}#strip .m1{margin-inline-start:16px}#strip .td{box-shadow:0 0 0 2px var(--link)}#dList .dl{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 0 10px 32px;text-indent:-32px}#dList .dl>span{display:inline-block;width:32px;text-indent:0;font-size:22px;line-height:1;font-weight:800}#strip button{background:var(--soft);color:var(--ink)}#strip button[aria-pressed=true]{background:var(--blue);color:#fff}</style>
+<style>.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--soft);border-radius:18px;padding:16px;margin:12px 0}.task .ck{grid-column:1;grid-row:1/3;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--link);background:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1;color:#fff;-webkit-tap-highlight-color:transparent}.task.done .ck{background:var(--ok);border-color:var(--ok)}.task.done .ck::after{content:'✓'}.task.done h2{text-decoration:line-through;color:var(--mut)}.task .row{grid-column:2/4;margin-top:6px}.task:not(:has(p)) h2{grid-row:1/3;align-self:center}.task h2{margin:0;font-size:18px}.task p{grid-column:2;color:var(--mut);font-size:15px;line-height:1.45}.task button{grid-column:3;grid-row:1/3;padding-inline:16px}
+#more{margin-top:20px}#more>summary{font-size:17px}#strip{margin-top:12px;padding:2px 2px 6px}#strip i{display:block;font-style:normal;font-size:13px;opacity:.8}#strip span{display:block;min-height:1.3em}#strip .m1{margin-inline-start:16px}#strip .td{box-shadow:0 0 0 2px var(--link)}#strip button{background:var(--soft);color:var(--ink)}#strip button[aria-pressed=true]{background:var(--blue);color:#fff}</style>
 <div class="hero"><div class="w">
 <div class="top"><span id="left"></span><span id="status" aria-live="polite">Load වෙනවා…</span></div>
 <h1 id="tHead">අද වැඩ</h1><p id="tSub"></p>
@@ -51,7 +51,7 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 <div class="task" id="k1"><button class="ck" type="button"></button><h2>මතකය</h2><p id="mToday"></p><button class="main" id="mGoTo">පටන් ගන්න</button></div>
 <div class="task" id="k4" hidden><button class="ck" type="button"></button><h2>සාධන</h2><p id="pfInfo"></p><button class="main" id="pfGo">පටන් ගන්න</button></div>
 <div class="task" id="k5" hidden><button class="ck" type="button"></button><h2>MCQ</h2><p id="mqInfo"></p><button class="main" id="mqGo" aria-expanded="false" aria-controls="mqBox">බලන්න</button></div>
-<div id="mqBox" hidden><h3 id="mqT"></h3><div id="mqL" style="margin-top:8px"></div><form id="mqF" novalidate><div class="row" style="align-items:end"><p><label for="mqG">ලකුණු (50න්)</label><input id="mqG" type="number" inputmode="numeric" min="0" max="50"></p><p><button class="main">දාන්න</button></p></div></form><p class="no" id="mqE" aria-live="polite"></p><p class="row"><button id="mqW" type="button">වැරදුණු ප්‍රශ්න අංක දාන්න</button><button id="mqU" type="button" hidden>ලකුණ වෙනස් කරන්න</button><button id="mqX" type="button" hidden>ඊළඟ පේපර් එකත් කරනවා</button></p></div>
+<div id="mqBox" hidden><h3 id="mqT"></h3><div id="mqL" style="margin-top:8px"></div><form id="mqF" novalidate><div class="row" style="align-items:end"><p><label for="mqG">ලකුණු (50න්)</label><input id="mqG" type="number" inputmode="numeric" min="0" max="50"></p><p><button class="main">දාන්න</button></p></div></form><p class="no" id="mqE" aria-live="polite"></p><p class="row"><button id="mqW" type="button">වැරදුණු ප්‍රශ්න අංක දාන්න</button><button id="mqU" type="button" hidden>ලකුණ වෙනස් කරන්න</button></p></div>
 <div class="task" id="k6" hidden><button class="ck" type="button"></button><h2>නෝට්</h2><p id="nrInfo"></p><button class="main" id="nrGo" aria-expanded="false" aria-controls="nrBox">බලන්න</button></div>
 <div id="nrBox" hidden><p class="mut">නෝට් එක කියවන්න. ඊට පස්සේ වහලා, මතක දේ විනාඩි 10ක් ලියන්න. ඉවර වුණු එක ඔබන්න.</p><div id="nrL"></div></div>
 <div id="ls"></div>
@@ -273,7 +273,7 @@ const FB={P:{11:[62,29],12:[43,9.5],13:[39,7.5],14:[53.5,28],15:[50.5,24],16:[37
 const PN={P:'Pure',A:'Applied'},ER='https://www.doenets.lk/images/resources/EVRE/',EV={Maths:[['2018','10%20-%20Combind%20Maths%20Evalution%20Report%202018%20(S)_1703845182891.pdf'],['2017','10-CombindmathsEvalutionReport2017(S)_1703840395960.pdf']],Physics:[['2020','2020%20Phys-final2026.07.31_1785741685424.pdf'],['2017','01-PhysicsEvaluationReport2017(S)_1703840155371.pdf']],Chemistry:[['2018','02%20-%20Chemistry%20Evaluation%20Report%202018%20(S)_1703844959416.pdf'],['2017','02-Chemistry-2017%20(Sinhala)_1693222888105.pdf']]},AK=(s,y)=>s==='Chemistry'&&y>2011&&y<2027?'a/c'+y+'.png':s==='Physics'&&y>2010&&y<2026?'a/p'+y+'.png':'',KB=(s,y,at)=>{const u=AK(s,+y);if(!u)return[];const b=el('button','MCQ පිළිතුරු');b.type='button';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=at.querySelector('.key');if(o){o.remove();b.setAttribute('aria-expanded','false');return}const m=el('img',null,'key');m.src=u;m.alt=s+' '+y+' MCQ පිළිතුරු';m.style.cssText='width:100%;height:auto;display:block;margin-top:8px;background:#fff;border-radius:8px';at.append(m);b.setAttribute('aria-expanded','true')};return[b]},PU=x=>x.startsWith('http')?x:x==='EVR'?ER+EV.Maths[0][1]:'https://pastpapers.wiki/'+x;
 // Z ඇස්තමේන්තුව: වාර්තාවල ලකුණු බෙදීම් [මධ්‍යන්‍යය, SD]: Combined 2017, 2018; Physics 2017, 2020; Chemistry 2017, 2018
 const ZD=[[[43.2,23.9],[41.2,22.3]],[[42.4,15.9],[36.4,15.9]],[[44.1,17.5],[44.6,18.8]]],zr=v=>['min','max'].map(k=>(v.reduce((a,x,i)=>a+Math[k](...ZD[i].map(([m,s])=>(x-m)/s)),0)/3).toFixed(1)).join('–');
-// MCQ (2026-12-30): 2011-2026, Physics සහ Chemistry මාරුවෙන් මාරුවට, වට 5 = පත්‍ර 160. සෙනසුරාදා ඇරෙන්න දවසට 1. S.mq={n: ඉවර ගාණ, last}
+// MCQ (2026-12-30): 2011-2026, Physics සහ Chemistry මාරුවෙන් මාරුවට, වට 5 = පත්‍ර 160. සෙනසුරාදා ඇරෙන්න දවසට 1. හැම දවසකටම නියම පත්‍රයක් (MQD)
 const NR0='2027-01-15',CS1='2027-02-01',MQT=160,mqAt=n=>({r:Math.floor(n/32)+1,i:n%32+1,s:n%2?'Chemistry':'Physics',y:2011+(n%32>>1)});
 const LEARN=[
 ['ස්ථිති විද්‍යුතය',['E දෛශිකයක්, V අදිශයක්. ක්ෂේත්‍ර එකතු කරද්දී දිශාව බලන්න ඕන, විභව එකතු කරද්දී ලකුණ විතරයි.','සමතුලිත සන්නායකයක් ඇතුළේ E = 0, ඒත් V ශුන්‍ය වෙන්න ඕන නැහැ; V ඇතුළෙදි නියතයි.','ගවුස් ප්‍රමේයය හැම සංවෘත පෘෂ්ඨයකටම හරි. E සොයන්න ලේසි වෙන්නේ සමමිතිය තියෙද්දී විතරයි.','ධාරිත්‍රකයක බැටරිය සම්බන්ධ නම් V නියතයි, ගැලෙව්වම Q නියතයි. හැම පාරවිද්‍යුත ප්‍රශ්නයක්ම මෙතනින් පටන් ගන්නවා.']],
@@ -295,15 +295,18 @@ function row(t,extra){
 const fill=(id,ts,x)=>$(id).replaceChildren(...ts.map(t=>row(t,x&&x(t))));
 
 // එක වැඩක්: රවුම (tick) + නම + විස්තරය + button
-const card=(h,p,dn,tk,...x)=>{const d=el('div',null,'task'+(dn?' done':'')),c=el('button',null,'ck');c.type='button';c.setAttribute('aria-pressed',dn);c.setAttribute('aria-label','ඉවරයි: '+h);c.disabled=!ready;c.onclick=tk;d.append(c,el('h2',h),el('p',p),...x);return d};
+const card=(h,p,dn,tk,...x)=>{const d=el('div',null,'task'+(dn?' done':'')),A=Array.isArray(h),q=el('h2',A?null:h);if(A)q.append(...tn(h[0]),' '+h[1]);if(tk){const c=el('button',null,'ck');c.type='button';c.setAttribute('aria-pressed',dn);c.setAttribute('aria-label','ඉවරයි: '+(A?h.join(' '):h));c.disabled=!ready;c.onclick=tk;d.append(c)}d.append(q,...(p?[el('p',p)]:[]),...x);return d};
 const lt=t=>{const b=el('button',isDone(t)?'බලන්න':doneQ(t)?'දිගටම කරන්න':'පටන් ගන්න',isDone(t)?null:'main');b.disabled=!ready;b.onclick=()=>openTopic(t);return card(t.name,SUB[t.p]+' · ප්‍රශ්න '+t.q.length+(doneQ(t)?' · '+doneQ(t)+' ක් කළා':''),isDone(t),()=>tickT(t),b)};
 // පාඩමක tick එක: m = tick කරපු දවස; ආයෙත් මතක් කරන්න එන්නේ නැහැ
 function tickT(t){const o=doc(t.id);if(isDone(t)){const{box,next,last,m,...r}=o;save('t_'+t.id,{...r,kind:'topic'})}else save('t_'+t.id,{...o,kind:'topic',box:1,last:TD(),next:'2028-01-01',m:TD()});render()}
-const tkS=k=>!!(S['tk_'+TD()]||{})[k];
-function tapT(k){const now=TD(),f=i=>save(i+now,{kind:i.slice(0,2),done:!S[i+now]?.done});
-  if(k==='k3')f('ps_');else if(k==='k7')f('er_');else if(k==='k6')nrAll();
-  else if(k==='k5')(S.mq||{}).last===now?save('mq',{kind:'mq',n:mqN()-1,last:''}):mqUp();
-  else save('tk_'+now,{kind:'tk',...(S['tk_'+now]||{}),[k]:!tkS(k)});render()}
+const dnOn=(k,i)=>i==='k3'?!!S['ps_'+k]?.done:i==='k7'?!!S['er_'+k]?.done:(S['dy_'+k]?.d||[]).includes(i)||!!S['tk_'+k]?.[i],
+ dnAt=(k,i)=>i==='k3'?S['ps_'+k]?.on:S['dy_'+k]?.on?.[i];
+function setDn(k,i,v){const on=TD(),R=S['dy_'+k]||{},T=S['tk_'+k];if(i==='k3'||i==='k7'){const y=i==='k3'?'ps':'er';return save(y+'_'+k,{kind:y,done:v,on})}
+  save('dy_'+k,{kind:'dy',d:[...(R.d||[]).filter(x=>x!==i),...(v?[i]:[])],on:{...(R.on||{}),[i]:on}});if(!v&&T?.[i])save('tk_'+k,{...T,[i]:false})}
+const nrDone=()=>{const n=nrNow();return n.L.length>0&&n.L.every(z=>n.u.includes(z.id))};
+// අද නෝට් tick එක = අද යුනිට් ඔක්කොම
+function tapD(k,i){const n=k===TD()&&i==='k6',v=!(n?$('k6').classList.contains('done'):dnOn(k,i));if(n&&v!==nrDone())nrAll();setDn(k,i,v);render()}
+const tapT=k=>tapD(TD(),k);
 document.querySelectorAll('#today .task>.ck').forEach(b=>b.onclick=()=>tapT(b.parentNode.id));
 
 function render(){
@@ -324,7 +327,7 @@ function render(){
   $('segNote').textContent=seg==='D'?'Physics වල ඔයාගේ දුර්වල units 4ට syllabus එකේ කාලච්ඡේද 610න් 210ක් තියෙනවා. 2020 MCQ 50න් 16කුත්, රචනා Part B එකේ 8, 9 ප්‍රශ්න දෙකත් ආවේ මේවායින්.':'පාඩම් '+L.filter(isDone).length+'/'+L.length+' ඉවරයි';
   fill('list',L,t=>WEAK.includes(t.id)&&seg!=='D'?'දුර්වල':'');$('deep').hidden=seg!=='D';
   const it=Object.entries(S);
-  mem();['k1','k4'].forEach(k=>{if(tkS(k))$(k).classList.add('done');else if(k==='k4')$(k).classList.remove('done')});
+  mqHome();mem();const nat1=$('k1').classList.contains('done');['k1','k4'].forEach(k=>{if(dnOn(now,k))$(k).classList.add('done');else if(k==='k4')$(k).classList.remove('done')});
   const pt=PS.find(p=>p[0]===now),pn=PS.find(p=>p[0]>now),pd=pt&&S['ps_'+now]&&S['ps_'+now].done;
   $('pName').textContent=pt?pt[1]:pn?'අද නැහැ. ඊළඟ එක '+pn[0].slice(5).replace('-','/')+': '+pn[1]:'';$('k3').classList.toggle('done',!!pd||!pt);
   k5();nrR();const W6=TD()>=NR0,vT=pt&&pt[4],vD=!!S['er_'+now]?.done,cl=pt&&/^Class/.test(pt[1]),[pa,pb]=pt?[pt[1].split(': ')[0],pt[1].split(': ').slice(1).join(': ')]:[];
@@ -334,9 +337,8 @@ function render(){
   if(W6){const O=(cl&&new Date().getDay()===0?['k3','k5','mqBox','k6','nrBox','k7','k1','k4']:['k5','mqBox','k6','nrBox','k3','k7','k1','k4']).map(i=>$(i));if(O.some((e,i)=>i&&O[i-1].nextElementSibling!==e))$('ls').before(...O);H2('k1','රෑ '+(SAT()?'8.30–9.00':'8.30–9.15'),'කාඩ්')}
   const left_=['k1','k4','k5','k6','k7','k3'].filter(k=>!$(k).classList.contains('done')&&!(['k4','k5','k6','k7'].includes(k)&&$(k).hidden)).length+LS.filter(t=>!isDone(t)).length;$('tHead').textContent=left_?'අද වැඩ '+left_+'යි':'අද වැඩ ඉවරයි';$('tSub').textContent=left_?'ඉවර වුණාම රවුම ඔබලා ✓ දාන්න.':'හොඳයි. දැන් විවේක ගන්න.';
   ['k1','k3'].forEach(k=>$(k).hidden=PRE());if(!pt)$('k3').hidden=true;if(PRE()){$('tHead').textContent='අද වැඩ නැහැ';$('tSub').textContent='හෙට, දෙසැම්බර් '+ +PLAN[0][0].slice(8)+' වෙනිදා ඉඳන් පටන් ගන්නවා.'}
-  const psDone=k=>!!S['ps_'+k]?.done,PP=p=>!/^(Class|අන්තිම)/.test(p[1]),missed=PS.filter(p=>p[0]<now&&PP(p)&&(!psDone(p[0])||S['ps_'+p[0]].on===now));
-  {$('msBox').hidden=!missed.length;$('msT').textContent='ලියන්න බැරි වුණ පේපර් '+missed.filter(p=>!psDone(p[0])).length;
-    $('msL').replaceChildren(...missed.map(p=>{const dn=psDone(p[0]),q=el('div',null,'row'),l=p[3].flatMap(a=>LK(...a));q.append(...l);return card(p[1],dMN(p[0]),dn,()=>{save('ps_'+p[0],{kind:'ps',done:!dn,on:now});render()},...(l.length?[q]:[]))}));}
+  const miss=DAYS.filter(k=>k>'2027-01-02'&&k<now).flatMap(k=>dayL(k).filter(o=>(o.i==='k5'||o.i==='k3'&&!/^(Class|අන්තිම)/.test(o.h))&&(!dnOn(k,o.i)||dnAt(k,o.i)===now)).map(o=>[k,o]));
+  $('msBox').hidden=!miss.length;$('msT').textContent='ලියන්න බැරි වුණ පේපර් '+miss.filter(([k,o])=>!dnOn(k,o.i)).length;$('msL').replaceChildren(...miss.map(([k,o])=>dc(k,o,1)));
   $('marks').replaceChildren(...it.filter(e=>e[1].kind==='mark').sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20).map(([,v])=>el('div',v.date+' · '+(GN.find(g=>g[0]===v.type)||[0,v.type])[1]+(v.name?' '+v.name:'')+': '+v.got+'/'+v.max,'li')));
   mcq();goal();comb();
   const er=it.filter(e=>e[1].kind==='err'),cnt={};er.forEach(([,v])=>cnt[v.why]=(cnt[v.why]||0)+1);
@@ -344,38 +346,32 @@ function render(){
   $('errList').replaceChildren(...er.filter(e=>!e[1].fixed).sort((a,b)=>a[1].due.localeCompare(b[1].due)).map(([id,v])=>{const d=el('div',null,'li');d.append(el('div',v.text),el('div',v.why+' · ආයෙත්: '+v.due,v.due<=now?'no':'mut'));const b=el('button','හරි ගියා');b.onclick=()=>{save(id,{...v,fixed:true});render()};d.append(b);return d}));
   document.querySelectorAll('#hGo,#wGo,#mGo,#weakGo,.t,form button').forEach(b=>b.disabled=!ready);
   document.querySelectorAll('#today>.w>.task>.ck').forEach(b=>{const c=b.parentNode;b.setAttribute('aria-pressed',c.classList.contains('done'));b.setAttribute('aria-label','ඉවරයි: '+c.querySelector('h2').textContent);b.disabled=!ready});
-  {const I=['k5','k6','k3','k7','k1'].filter(i=>!$(i).hidden&&$(i).classList.contains('done')),o=S['dy_'+now],q=$('k5').hidden?null:mqCur(),v=I.join();if(ready&&now>=NR0&&now<'2027-08-03'&&(o?o.d.join()!==v||o.q!==q:v))save('dy_'+now,{kind:'dy',d:I,q})}
+  if(ready&&now>=NR0&&now<'2027-08-03')[nat1&&'k1',!$('k6').hidden&&nrDone()&&'k6'].forEach(i=>{if(i&&!dnOn(now,i))setDn(now,i,true)});
   line()}
 // ඉලක්කය
 const dMN=k=>k<'2027'?'දෙසැම්බර් '+ +k.slice(8):['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු'][+k.slice(5,7)-1]+' '+ +k.slice(8);
 // එක දවසක සම්පූර්ණ ලැයිස්තුව: [වෙලාව, වැඩේ]
-const dayL=k=>{const w=new Date(k+'T00:00').getDay(),p=PS.find(p=>p[0]===k),end=k>'2027-07-25',cls=k>=CS1&&!end,R=S['dy_'+k],n=k<TD()?(w===6?-1:R&&R.q!=null?R.q:-2):mqOn(k),x=mqAt(Math.max(n,0)),
-  M=n===-1?[]:[[w===0&&cls?'4.00–6.30':'8.30–11.00',n<0?'MCQ':x.s+' MCQ: '+x.y+' past paper','k5']],N=end?[['','Notes: පැය 4','k6']]:w===6?[]:[[w?'11.15–12.45':cls?'7.00–8.00':'11.15–12.15','Notes','k6']],
-  P=!p?[]:p[2].includes(', ')?p[2].split(', ').map((a,i)=>[a,['Pure','Applied'][i]+p[1].slice(8).replace(' (Pure, Applied)',''),'k3']):[[p[2],p[1],'k3']],E=p&&p[4]?[[p[4],p[4]==='5.30–7.00'?'සතියේ වැරදි':'ලකුණු දාලා වැරදි හදන්න','k7']]:[],C=[['8.30–'+(w===6&&cls?'9.00':'9.15'),'Cards','k1']];
-  if(k>'2027-08-02')return[['','විභාගය පටන් ගන්න දවස']];
-  if(k<NR0)return[...PLAN.filter(q=>q[0]===k&&!q[2].length).map(q=>['',q[1].replace('Combined 2020 Applied පත්‍රය + ','')]),...P,...E];
+const dayL=k=>{const w=wdI(k),p=PS.find(p=>p[0]===k),end=k>'2027-07-25',cls=k>=CS1&&!end,n=mqI(k),x=mqAt(Math.max(n,0)),h=p?p[1].split(': '):[],
+  M=n<0?[]:[{i:'k5',t:w===0&&cls?'4.00–6.30':'8.30–11.00',h:x.s+' MCQ',p:x.y+' past paper · වටය '+x.r,n}],N=w===6&&!end?[]:[{i:'k6',t:end?'':w?'11.15–12.45':cls?'7.00–8.00':'11.15–12.15',h:'නෝට්',p:end?'පැය 4':''}],
+  P=p?[{i:'k3',t:p[2],h:h[0],p:h.slice(1).join(': '),l:p[3]}]:[],E=p&&p[4]?[{i:'k7',t:p[4],h:'වැරදි',p:p[4]==='5.30–7.00'?'සතියේ වැරදි ආයෙත් කරන්න':'ලකුණු දාලා වැරදි හදන්න'}]:[],C=[{i:'k1',t:'රෑ '+(w===6&&k>=CS1?'8.30–9.00':'8.30–9.15'),h:'කාඩ්'}];
+  if(k>'2027-08-02')return[{h:'විභාගය පටන් ගන්න දවස'}];
+  if(k<NR0)return[...PLAN.filter(q=>q[0]===k&&!q[2].length).map(q=>({i:k<'2027'?null:'x',h:q[1].replace('Combined 2020 Applied පත්‍රය + ','')})),...P,...E];
   return w===0&&cls?[...P,...M,...N,...C]:[...M,...N,...P,...E,...C]};
+// ඒ වැඩේ කාඩ් එකක් විදිහට (late = බැරි වුණ ඒවා: වෙලාව වෙනුවට දවස)
+function dc(k,o,late){const x=[],r=el('div',null,'row');if(o.n!=null){const b=el('button','බලන්න','main');b.setAttribute('aria-expanded',false);b.onclick=()=>mqOpen(o.n,b);x.push(b)}else{r.append(...(o.l||[]).flatMap(a=>LK(...a)));if(r.children.length)x.push(r)}
+  return card(o.t&&!late?[o.t,o.h]:o.h,(late?dMN(k)+' · ':'')+(o.p||'')+(o.n!=null?mqMk(mqAt(o.n)):''),!!o.i&&dnOn(k,o.i),o.i?()=>tapD(k,o.i):null,...x)}
 // දවස් line එක: දෙසැ. 25 - අගෝ. 3. button හදන්නේ එක සැරයයි; ඊට පස්සේ ✓ විතරක් අලුත් වෙනවා
 const DAYS=(()=>{const L=[];for(const d=new Date(PLAN[0][0]+'T00:00');key(d)<'2027-08-04';d.setDate(d.getDate()+1))L.push(key(d));return L})(),SB={},wdI=k=>new Date(k+'T00:00').getDay(),
- dnOn=(k,i)=>i==='k3'?!!S['ps_'+k]?.done:i==='k7'?!!S['er_'+k]?.done:(S['dy_'+k]?.d||[]).includes(i),
- dySt=k=>{const q=PLAN.find(p=>p[0]===k);if(q&&q[2].length)return[q[2].filter(i=>isDone(BY[i])).length,q[2].length];const I=[...new Set(dayL(k).map(x=>x[2]).filter(Boolean))];return[I.filter(i=>dnOn(k,i)).length,I.length]},
+ dySt=k=>{const q=PLAN.find(p=>p[0]===k);if(q&&q[2].length)return[q[2].filter(i=>isDone(BY[i])).length,q[2].length];const I=[...new Set(dayL(k).map(o=>o.i).filter(Boolean))];return[I.filter(i=>dnOn(k,i)).length,I.length]},
  dySel=()=>{const n=TD(),e=DAYS[DAYS.length-1];return selDay||(n<DAYS[0]?DAYS[0]:n>e?e:n)},
  toSel=()=>{const b=SB[dySel()],m=$('mon').querySelector('[aria-pressed=true]');if(b)$('strip').scrollLeft=b.offsetLeft-$('strip').offsetLeft-70;if(m)$('mon').scrollLeft=m.offsetLeft-$('mon').offsetLeft-70};
-// line එකෙන් tick: අද නම් කාඩ් එකම; පහුගිය දවසක් නම් ඒ දවසේ සටහන (MCQ එක නම් ඊළඟ පත්‍රයට යනවා)
-function tapD(k,i){const now=TD();if(k===now)return tapT(i);
-  if(i==='k3'||i==='k7'){const y=(i==='k3'?'ps_':'er_')+k;save(y,{kind:y.slice(0,2),done:!S[y]?.done,on:now})}
-  else{const R=S['dy_'+k]||{},d=R.d||[],h=d.includes(i);let q=R.q==null?null:R.q;
-    if(i==='k5'){if(!h&&q==null)q=mqCur();save('mq',{kind:'mq',n:Math.max(0,Math.min(MQT,mqN()+(h?-1:1))),last:(S.mq||{}).last||''})}
-    save('dy_'+k,{kind:'dy',d:h?d.filter(x=>x!==i):[...d,i],q})}
-  render()}
-function line(){const now=TD(),sel=dySel(),new_=!$('strip').children.length;
+function line(){mqHome();const now=TD(),sel=dySel(),new_=!$('strip').children.length;
   if(new_){$('strip').append(...DAYS.map(k=>{const b=el('button',null,k.slice(8)==='01'?'m1':'');b.append(el('i'),el('b',String(+k.slice(8))),el('span'));b.onclick=()=>{selDay=k;line()};return SB[k]=b}));
     $('mon').append(...[...new Set(DAYS.map(k=>k.slice(0,7)))].map(m=>{const b=el('button',dMN(m+'-01').split(' ')[0]);b.dataset.m=m;b.onclick=()=>{selDay=m===now.slice(0,7)?now:DAYS.find(k=>k.startsWith(m));line();toSel()};return b}))}
-  DAYS.forEach(k=>{const b=SB[k],[d,n]=k<=now||k<NR0?dySt(k):[0,0];b.children[0].textContent=k===now?'අද':['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'][wdI(k)];b.children[2].textContent=n&&d===n?'✓':n?d+'/'+n:'\u00a0';b.classList.toggle('td',k===now);b.setAttribute('aria-pressed',k===sel);b.setAttribute('aria-label',dMN(k)+' '+WD[wdI(k)]+(n?', '+d+'/'+n+' ඉවරයි':''))});
+  DAYS.forEach(k=>{const b=SB[k],[d,m]=k<=now||k<NR0||S['dy_'+k]||S['ps_'+k]||S['er_'+k]?dySt(k):[0,0],n=k>now&&k>=NR0&&!d?0:m;b.children[0].textContent=k===now?'අද':['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'][wdI(k)];b.children[2].textContent=n&&d===n?'✓':n?d+'/'+n:'\u00a0';b.classList.toggle('td',k===now);b.setAttribute('aria-pressed',k===sel);b.setAttribute('aria-label',dMN(k)+' '+WD[wdI(k)]+(n?', '+d+'/'+n+' ඉවරයි':''))});
   [...$('mon').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===sel.slice(0,7)));
-  const ts=((PLAN.find(p=>p[0]===sel)||[])[2]||[]).map(i=>BY[i]),L=dayL(sel),u=el('ul');u.style.cssText='list-style:none;padding:0';
-  u.append(...L.map(([a,b,i])=>{const l=el('li'),d=i&&dnOn(sel,i),c=i&&sel<=now?el('button',null,'dl'):l;if(c!==l){c.type='button';c.disabled=!ready;c.setAttribute('aria-pressed',!!d);c.onclick=()=>tapD(sel,i);c.append(el('span',d?'✓':'○',d?'ok':'mut'));l.append(c)}else l.style.margin='14px 0';if(a){const h=el('b',a);h.style.whiteSpace='nowrap';c.append(h,' ')}c.append(b);return l}));
-  $('dTitle').textContent=(sel===now?'අද · ':'')+dMN(sel)+', '+WD[wdI(sel)];$('dNote').textContent='';$('dList').replaceChildren(...ts.map(lt),...(L.length?[u]:[]));
+  const ts=((PLAN.find(p=>p[0]===sel)||[])[2]||[]).map(i=>BY[i]),L=dayL(sel);
+  $('dTitle').textContent=(sel===now?'අද · ':'')+dMN(sel)+', '+WD[wdI(sel)];$('dNote').textContent='';$('dList').replaceChildren(...ts.map(lt),...L.map(o=>dc(sel,o)));
   if(new_&&$('more').open)toSel()}
 function goal(){const now=TD(),g=GOAL.find(x=>x[0]>=now)||GOAL[3],av=(ty,m)=>{const v=Object.entries(S).filter(e=>e[1].kind==='mark'&&e[1].type===ty).sort((a,b)=>a[0].localeCompare(b[0])).slice(-3).map(e=>m*e[1].got/e[1].max);return v.length?v.reduce((a,b)=>a+b)/v.length:null},f=x=>String(Math.round(x*10)/10);
   const A=GN.map(([ty,,m])=>av(ty,m));$('gW').textContent=g[1]+' ගන්න ඕන ලකුණු. "ඔයා" කියන්නේ අන්තිම පත්‍ර 3 සාමාන්‍යය.';
@@ -387,12 +383,10 @@ function goal(){const now=TD(),g=GOAL.find(x=>x[0]>=now)||GOAL[3],av=(ty,m)=>{co
 const pbs=()=>Object.entries(S).filter(e=>e[1].kind==='pb').sort((a,b)=>a[0].localeCompare(b[0])).map(e=>e[1]);
 // past paper links
 const LK=(s,y)=>{const n0=(s==='Maths'?'Combined':s)+' '+y,P=s==='x'?['',y,'']:PAPERS[s].find(x=>x[0]===''+y);return P?[['පත්‍රය',P[1]],['Marking scheme',P[2]]].filter(x=>x[1]).map(([n,u])=>{const e=el('a',s==='x'?'පත්‍රය සහ පිළිතුරු':n,'btn');e.href=PU(u);e.target='_blank';e.rel='noopener';e.setAttribute('aria-label',(s==='x'?'':n0+' ')+n);return e}):[]};
-const mqN=()=>(S.mq||{}).n||0,mqDue=()=>{let c=0;for(let d=new Date(NR0+'T00:00');key(d)<TD();d.setDate(d.getDate()+1))c+=d.getDay()!==6;return Math.min(c,MQT)};
-// k දවසේ කරන MCQ එකේ අංකය (-1 = නැහැ)
-const mqOn=k=>{const W=d=>d.getDay()!==6;if(!W(new Date(k+'T00:00'))||k<NR0||k>'2027-08-02')return -1;const dn=(S.mq||{}).last===TD();if(dn&&k===TD())return mqN()-1;let n=mqN();for(const d=new Date((TD()>NR0?TD():NR0)+'T00:00');key(d)<k;d.setDate(d.getDate()+1))n+=W(d)&&!(dn&&key(d)===TD());return n<MQT?n:-1};
+const MQD=(()=>{const L=[];for(const d=new Date(NR0+'T00:00');L.length<MQT;d.setDate(d.getDate()+1))if(d.getDay()!==6)L.push(key(d));return L})(),mqI=k=>MQD.indexOf(k),mqCur=()=>mqI(TD());
 // කාඩ් එකේ මාතෘකාව: වෙලාව එකම පේළියේ
-const H2=(i,t,x)=>$(i).querySelector('h2').replaceChildren(...(t?t.split(', '):[]).flatMap((a,j)=>{const s=el('span',a);s.style.whiteSpace='nowrap';return j?[', ',s]:[s]}),(t?' ':'')+x);
-let mqP=null,mqK='';
+const tn=t=>t.split(', ').flatMap((a,j)=>{const s=el('span',a);s.style.whiteSpace='nowrap';return j?[', ',s]:[s]}),H2=(i,t,x)=>$(i).querySelector('h2').replaceChildren(...(t?tn(t):[]),(t?' ':'')+x);
+let mqP=null,mqV=-1,mqB=null; // mqV = පෙට්ටියේ තියෙන පත්‍රය, mqB = ඒක ඇරපු button එක
 const NM={P1:[25,15,30,20,40,20,40,40,20,20,40,25,20,20,25,35],P2:[20,30,15,25,40,40,30,35,45,25,25],Ph:[30,60,60,45,20,45,40,45,50,45,40],Ch:[35,40,20,25,30,60,25,45,45,25,35,50,35,60]},
  // දවසට විනාඩි: සතියේ දවස් 90, ඉරිදා 60, සෙනසුරාදා 0; අන්තිම සතියේ 240
  nq=t=>{const w=new Date(t+'T00:00').getDay();return t<NR0||t>'2027-08-02'?0:t>'2027-07-25'?240:w===6?0:w?90:60};
@@ -403,25 +397,24 @@ function nrNow(){const s=S.nr||{i:0,u:[]};if(s.date===TD())return{i:s.i,u:s.u,L:
   for(let j=i;q&&j<i+NU;j++){const x=NRL[j%NU];if(u.includes(x.id))continue;if(L.length&&m+x.m/2>q)break;L.push(x);m+=x.m;if(m>=q)break}return{i,u,L}}
 function nrR(){const n=nrNow(),on=n.L.length>0&&nq(TD())>0,left=n.L.filter(x=>!n.u.includes(x.id)),m=left.reduce((a,x)=>a+x.m,0),w=new Date().getDay();
   $('k6').hidden=!on;if(!on){$('nrBox').hidden=true;$('nrGo').setAttribute('aria-expanded','false');$('nrGo').textContent='බලන්න';return}
-  H2('k6',TD()>'2027-07-25'?'':w?'11.15–12.45':TD()<CS1?'11.15–12.15':'7.00–8.00','නෝට්');$('k6').classList.toggle('done',ready&&!left.length);$('nrInfo').textContent=(left.length?'යුනිට් '+left.length+' · '+(m<60?'විනාඩි '+m:'පැය '+String(Math.round(m/30)/2).replace('.5','½').replace(/^0½/,'½')):'අදට ඉවරයි')+' · වටය '+(Math.floor(n.i/NU)+1)+': '+(n.i%NU+n.u.length)+'/'+NU;
-  $('nrL').replaceChildren(...n.L.map(x=>{const t=BY[x.id],k=n.u.includes(x.id),b=el('button',null,'t'),a=el('span');a.append(el('b',t.name),el('small',SUB[t.p]+' · විනාඩි '+x.m));b.append(a,el('span',k?'✓':'○',k?'ok':'mut'));b.setAttribute('aria-pressed',k);b.disabled=!ready;b.onclick=()=>{save('nr',{kind:'nr',i:n.i,u:k?n.u.filter(z=>z!==x.id):n.u.concat(x.id),L:n.L.map(z=>z.id),date:TD(),last:TD()});render()};return b}))}
+  H2('k6',TD()>'2027-07-25'?'':w?'11.15–12.45':TD()<CS1?'11.15–12.15':'7.00–8.00','නෝට්');$('k6').classList.toggle('done',ready&&!left.length||dnOn(TD(),'k6'));$('nrInfo').textContent=(left.length?'යුනිට් '+left.length+' · '+(m<60?'විනාඩි '+m:'පැය '+String(Math.round(m/30)/2).replace('.5','½').replace(/^0½/,'½')):'අදට ඉවරයි')+' · වටය '+(Math.floor(n.i/NU)+1)+': '+(n.i%NU+n.u.length)+'/'+NU;
+  $('nrL').replaceChildren(...n.L.map(x=>{const t=BY[x.id],k=n.u.includes(x.id),b=el('button',null,'t'),a=el('span');a.append(el('b',t.name),el('small',SUB[t.p]+' · විනාඩි '+x.m));b.append(a,el('span',k?'✓':'○',k?'ok':'mut'));b.setAttribute('aria-pressed',k);b.disabled=!ready;b.onclick=()=>{save('nr',{kind:'nr',i:n.i,u:k?n.u.filter(z=>z!==x.id):n.u.concat(x.id),L:n.L.map(z=>z.id),date:TD(),last:TD()});if(k&&dnOn(TD(),'k6'))setDn(TD(),'k6',false);render()};return b}))}
 try{$('more').open=localStorage.getItem('alroom_line')==='1'}catch(e){}
 $('more').ontoggle=()=>{toSel();try{localStorage.setItem('alroom_line',$('more').open?'1':'')}catch(e){}};
 const nrAll=()=>{const n=nrNow(),ids=n.L.map(z=>z.id),all=ids.every(i=>n.u.includes(i));save('nr',{kind:'nr',i:n.i,u:all?n.u.filter(z=>!ids.includes(z)):[...new Set(n.u.concat(ids))],L:ids,date:TD(),last:TD()})};
 $('nrGo').onclick=()=>{const h=$('nrBox').hidden;$('nrBox').hidden=!h;$('nrGo').setAttribute('aria-expanded',h);$('nrGo').textContent=h?'වහන්න':'බලන්න'};
-const mqNm=x=>x.y+' ('+x.r+')',mqCur=()=>mqN()-((S.mq||{}).last===TD()?1:0),mqId=x=>Object.keys(S).filter(i=>S[i].kind==='mark'&&S[i].type===x.s+' MCQ'&&S[i].name===mqNm(x)).sort().pop(),mqUp=()=>save('mq',{kind:'mq',n:mqN()+1,last:TD()});
-function k5(){const n=mqN(),d=(S.mq||{}).last===TD(),w=new Date().getDay(),on=TD()>=NR0&&TD()<'2027-08-03'&&w!==6&&(d||n<MQT);$('k5').hidden=!on;if(!on){$('mqBox').hidden=true;return}
-  const i=mqCur(),x=mqAt(i),late=mqDue()-n,mk=S[mqId(x)];
-  H2('k5',w===0&&TD()>=CS1&&TD()<'2027-07-26'?'4.00–6.30':'8.30–11.00',x.s+' MCQ');$('k5').classList.toggle('done',d);
-  $('mqInfo').textContent=x.y+' past paper · වටය '+x.r+': '+x.i+'/32'+(mk?' · ලකුණු '+mk.got+'/50':'')+(!d&&late>0?' · පේපර් '+late+'ක් පිටිපස්සෙන්':'');
-  if(mqK!==i+TD()){mqK=i+TD();$('mqT').textContent=x.s+' MCQ '+x.y+' · වටය '+x.r;const r=el('div',null,'row'),k=KB(x.s,x.y,$('mqL'));r.append(...LK(x.s,x.y),...k);$('mqL').replaceChildren(r,...(k.length?[]:[el('p','මේකේ නිල පිළිතුරු තාම හම්බවුණේ නැහැ.','mut')]))}
-  $('mqF').hidden=!!mk;$('mqU').hidden=!mk;$('mqW').hidden=!!(mk&&mk.w);$('mqX').hidden=!d||n>=MQT;['mqW','mqU','mqX'].forEach(z=>$(z).disabled=!ready)}
-const mqBox=h=>{$('mqBox').hidden=!h;$('mqGo').setAttribute('aria-expanded',h);$('mqGo').textContent=h?'වහන්න':'බලන්න'};
-$('mqGo').onclick=()=>mqBox($('mqBox').hidden);
-$('mqF').onsubmit=e=>{e.preventDefault();const v=$('mqG').value,x=mqAt(mqCur());if(v===''||!(+v>=0&&+v<=50)){$('mqE').textContent='ලකුණු 0–50 අතර දාන්න.';return}$('mqE').textContent='';$('mqG').value='';save('mark_'+Date.now(),{kind:'mark',date:TD(),type:x.s+' MCQ',name:mqNm(x),got:+v,max:50});if((S.mq||{}).last!==TD())mqUp();mqBox(false);render()};
-$('mqU').onclick=()=>{const id=mqId(mqAt(mqCur()));if(id)save(id,{kind:'x'});render()};
-$('mqX').onclick=()=>{save('mq',{kind:'mq',n:mqN(),last:''});render()};
-$('mqW').onclick=()=>{const i=mqCur(),x=mqAt(i);ms=x.s==='Physics'?'Ph':'Ch';mqP={n:i,name:mqNm(x),x};pick(0);save('draft_'+ms,{...dr(),name:mqP.name});pane='mcq';panes();$('addBox').open=true;show('papers');render();$('addBox').scrollIntoView()};
+const mqNm=x=>x.y+' ('+x.r+')',mqId=x=>Object.keys(S).filter(i=>S[i].kind==='mark'&&S[i].type===x.s+' MCQ'&&S[i].name===mqNm(x)).sort().pop(),mqMk=x=>{const m=S[mqId(x)];return m?' · ලකුණු '+m.got+'/50':''};
+function k5(){const i=mqCur();$('k5').hidden=i<0;if(i<0)return;const x=mqAt(i),w=new Date().getDay();
+  H2('k5',w===0&&TD()>=CS1?'4.00–6.30':'8.30–11.00',x.s+' MCQ');$('k5').classList.toggle('done',dnOn(TD(),'k5'));$('mqInfo').textContent=x.y+' past paper · වටය '+x.r+': '+x.i+'/32'+mqMk(x);if(!$('mqBox').hidden)mqFill()}
+// MCQ පෙට්ටිය: ඕන දවසක කාඩ් එකක් යටින් ඇරෙනවා; list එකක් අලුත් කරන්න කලින් ආපහු k5 යටට
+const mqShut=()=>{$('mqBox').hidden=true;if(mqB){mqB.textContent='බලන්න';mqB.setAttribute('aria-expanded',false)}mqB=null},mqHome=()=>{if($('k5').nextElementSibling!==$('mqBox')){mqShut();$('k5').after($('mqBox'))}};
+function mqFill(){const m=S[mqId(mqAt(mqV))];$('mqF').hidden=!!m;$('mqU').hidden=!m;$('mqW').hidden=!!(m&&m.w);['mqW','mqU'].forEach(z=>$(z).disabled=!ready)}
+function mqOpen(i,b){if(mqB===b)return mqShut();mqShut();const x=mqAt(i),r=el('div',null,'row'),k=KB(x.s,x.y,$('mqL'));mqV=i;mqB=b;b.closest('.task').after($('mqBox'));$('mqBox').hidden=false;b.textContent='වහන්න';b.setAttribute('aria-expanded',true);
+  $('mqT').textContent=x.s+' MCQ '+x.y+' · වටය '+x.r;$('mqE').textContent='';$('mqG').value='';r.append(...LK(x.s,x.y),...k);$('mqL').replaceChildren(r,...(k.length?[]:[el('p','මේකේ නිල පිළිතුරු තාම හම්බවුණේ නැහැ.','mut')]));mqFill()}
+$('mqGo').onclick=()=>mqOpen(mqCur(),$('mqGo'));
+$('mqF').onsubmit=e=>{e.preventDefault();const v=$('mqG').value,x=mqAt(mqV);if(v===''||!(+v>=0&&+v<=50)){$('mqE').textContent='ලකුණු 0–50 අතර දාන්න.';return}save('mark_'+Date.now(),{kind:'mark',date:TD(),type:x.s+' MCQ',name:mqNm(x),got:+v,max:50});setDn(MQD[mqV],'k5',true);mqShut();render()};
+$('mqU').onclick=()=>{const id=mqId(mqAt(mqV));if(id)save(id,{kind:'x'});if(mqB===$('mqGo'))render();else mqFill()};
+$('mqW').onclick=()=>{const x=mqAt(mqV);ms=x.s==='Physics'?'Ph':'Ch';mqP={i:mqV,name:mqNm(x),x};pick(0);save('draft_'+ms,{...dr(),name:mqP.name});mqShut();pane='mcq';panes();$('addBox').open=true;show('papers');render();$('addBox').scrollIntoView()};
 let pbp='P';
 function comb(){
   const R=pbs(),own=q=>{const v=R.filter(x=>x.p===pbp&&x.q===q).slice(-3);if(!v.length)return null;const g=v.reduce((a,x)=>a+x.got,0)/v.length,M=v.filter(x=>x.min),m=M.length?M.reduce((a,x)=>a+x.min,0)/M.length:null;return{g,m,v:g*(m?Math.min(1,22/m):1),n:v.length}};
@@ -599,7 +592,7 @@ $('sumGo').onclick=async()=>{if(!sample){const D=mcqs().slice(-8).map(a=>(a.name
   try{const r=await sample(RULE+'His '+(k==='Ph'?'Physics':'Chemistry')+' MCQ record, oldest first'+(F1()?' (first attempt in the 2026 exam: '+F1()[1]+'/50)':'')+':\n'+D+'\n\nIn at most 8 short lines: what the record shows, the one or two things costing most marks, and what to do before the next paper. If there are under 3 papers, say the pattern is not reliable yet. Use only these numbers.',{modelTier:'complex',onText:({text})=>{if(ms===k)$('sumOut').textContent=text}});if(ms===k)$('sumOut').textContent=r.text}catch(e){if(ms===k)$('sumOut').textContent=msg(e)}$('sumGo').disabled=false};
 document.querySelectorAll('#mseg button').forEach(b=>b.onclick=()=>{if(ms!==b.dataset.s){ms=b.dataset.s;pick(0);$('sumOut').textContent=''}mcq()});
 $('qName').onchange=()=>save('draft_'+ms,{...dr(),name:$('qName').value.trim()});
-$('qSave').onclick=()=>{const name=$('qName').value.trim(),w=dr().w,no=w.filter(o=>!o.u).map(o=>o.n);if(!name){$('qErr').textContent='පත්‍රයේ නම ලියන්න.';return}if(no.length){$('qErr').textContent='මේ ප්‍රශ්නවල unit එක තෝරන්න: '+no.join(', ');return}$('qErr').textContent='';{const o=mqP&&mqP.name===name&&mqId(mqP.x);if(o)save(o,{kind:'x'})}save('mark_'+Date.now(),{kind:'mark',date:key(new Date()),type:ms==='Ph'?'Physics MCQ':'Chemistry MCQ',name,got:50-w.length,max:50,w});save('draft_'+ms,{kind:'draft',name:'',w:[]});if(mqP&&mqP.name===name&&mqP.n===mqN())mqUp();mqP=null;pick(0);$('qName').blur();$('addBox').open=false;render();$('mcqH').scrollIntoView()};
+$('qSave').onclick=()=>{const name=$('qName').value.trim(),w=dr().w,no=w.filter(o=>!o.u).map(o=>o.n);if(!name){$('qErr').textContent='පත්‍රයේ නම ලියන්න.';return}if(no.length){$('qErr').textContent='මේ ප්‍රශ්නවල unit එක තෝරන්න: '+no.join(', ');return}$('qErr').textContent='';{const o=mqP&&mqP.name===name&&mqId(mqP.x);if(o)save(o,{kind:'x'})}save('mark_'+Date.now(),{kind:'mark',date:key(new Date()),type:ms==='Ph'?'Physics MCQ':'Chemistry MCQ',name,got:50-w.length,max:50,w});save('draft_'+ms,{kind:'draft',name:'',w:[]});if(mqP&&mqP.name===name)setDn(MQD[mqP.i],'k5',true);mqP=null;pick(0);$('qName').blur();$('addBox').open=false;render();$('mcqH').scrollIntoView()};
 new ResizeObserver(chart).observe($('chart'));
 let began=0,tm=null;try{began=+localStorage.getItem('almcq')||0}catch(e){}
 const keep=v=>{began=v;try{localStorage.setItem('almcq',v)}catch(e){}};
